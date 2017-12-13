@@ -1,9 +1,23 @@
 # PHP + MySQL
 ## Use PHP to Access MySQL
 ### Creating Files
-Firstly, create `database.php`, and  `db_credentials.php`.
-### `db_credentials.php`
-Creating two functions `db_connect` , and `db_disconnect`.
+Firstly, create `database.php`, and  `db_credentials.php` in the **private** folder.
+
+### db_credentials.php
+In `db_credentials.php`, we define `hostname`, `username`, `password` and `database_name`. Put your own information in this section.
+```php
+<?php
+
+define("DB_SERVER", "localhost");
+define("DB_USER", "username");
+define("DB_PASS", "password");
+define("DB_NAME", "database_name");
+
+?>
+```
+### database.php
+1. Require once of `db_credentials.php `.
+2. Creating two functions `db_connect` , and `db_disconnect`.
 ```php
 <?php
     require_once('db_credentials.php')
@@ -18,18 +32,48 @@ Creating two functions `db_connect` , and `db_disconnect`.
     }
 ?>
 ```
+### initialize.php
+Define `$db`.
+```php
+$db = db_connect();
+```
+------------------
+`initialize.php` is at the **private** folder, the file is use to define some variable and require others files in this website.
+### Disconnect at footer.
+In order to save system resource, it's better to disconnect the MySQL at the end of the page.
+```
+<?php
+  db_disconnect($db);
+?>
+```
+## More Information
+An example of `initialize.php`.
+```php
+<?php
+  ob_start(); // output buffering is turned on
 
-```javascript
-var s = "JavaScript syntax highlighting";
-alert(s);
-```
- 
-```python
-s = "Python syntax highlighting"
-print s
-```
- 
-```
-No language indicated, so no syntax highlighting. 
-But let's throw in a <b>tag</b>.
+  // Assign file paths to PHP constants
+  // __FILE__ returns the current path to this file
+  // dirname() returns the path to the parent directory
+  define("PRIVATE_PATH", dirname(__FILE__));
+  define("PROJECT_PATH", dirname(PRIVATE_PATH));
+  define("PUBLIC_PATH", PROJECT_PATH . '/public');
+  define("SHARED_PATH", PRIVATE_PATH . '/shared');
+
+  // Assign the root URL to a PHP constant
+  // * Do not need to include the domain
+  // * Use same document root as webserver
+  // * Can set a hardcoded value:
+  // define("WWW_ROOT", '/~kevinskoglund/globe_bank/public');
+  // define("WWW_ROOT", '');
+  // * Can dynamically find everything in URL up to "/public"
+  $public_end = strpos($_SERVER['SCRIPT_NAME'], '/public') + 7;
+  $doc_root = substr($_SERVER['SCRIPT_NAME'], 0, $public_end);
+  define("WWW_ROOT", $doc_root);
+
+  require_once('functions.php');
+  require_once('database.php');
+
+  $db = db_connect();
+?>
 ```
