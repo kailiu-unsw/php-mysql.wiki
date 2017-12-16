@@ -1,22 +1,24 @@
 ## Creating a repo
 Using the Mac `Terminal`
-```
+``` command
 cd ~/desktop
 ```
 Creating a new folder
-```
+``` command
 mkdir repos
 ```
 Creating a folder inside `repos`
-```
+``` command
 mkdir repos/git-basics
 ```
 
-```
+``` command
 cd repos/git-basics
 ```
 Show the path of current folder
-```pwd```
+``` command
+pwd
+```
 Returns
 ```command
 /Users/your_username/desktop/repos/git-basics
@@ -25,5 +27,6 @@ Returns
 ```git init```
 
 Returns
-```Initialized empty Git repository in /Users/your_username/Desktop/repos/git-basics/.git/
+``` command
+Initialized empty Git repository in /Users/your_username/Desktop/repos/git-basics/.git/
 ```
