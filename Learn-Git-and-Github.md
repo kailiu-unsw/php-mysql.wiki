@@ -1,3 +1,4 @@
+# Git Basics
 ## Creating a repo
 Using the Mac `Terminal`
 ``` command
@@ -33,3 +34,17 @@ Returns
 Initialized empty Git repository in /Users/your_username/Desktop/repos/git-basics/.git/
 ```
 _There are hidden configuration files created in this folder, you can't see it if the hidden files is not turned on._
+
+## Checking current status
+```
+git status
+```
+Returns
+```
+On branch master
+
+Initial commit
+
+nothing to commit (create/copy files and use "git add" to track)
+```
+_This message means every thing is OK, but nothing to commit._
