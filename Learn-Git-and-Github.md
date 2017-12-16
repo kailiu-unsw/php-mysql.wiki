@@ -51,7 +51,7 @@ _This message means every thing is OK, but nothing to commit._
 
 ## Adding files
 Copy files to the folders created last step `git-basics`.
-
+Returns
 ```
 git status
 ```
@@ -78,4 +78,55 @@ Untracked files:
 
 nothing added to commit but untracked files present (use "git add" to track)
 server:git-basics your_username$ 
+```
+
+``` command
+git add index.html
+```
+There is no feed back of this command, and use `git status` to check.
+Returns
+``` command
+On branch master
+
+Initial commit
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+	_css/
+	_scripts/
+	index.html
+
+nothing added to commit but untracked files present (use "git add" to track)
+server:git-basics kailiu$ git status
+On branch master
+
+Initial commit
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+	_css/
+	_scripts/
+	index.html
+
+nothing added to commit but untracked files present (use "git add" to track)
+server:git-basics kailiu$ git add index.html
+server:git-basics kailiu$ git status
+On branch master
+
+Initial commit
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+
+	new file:   index.html
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+	_css/
+	_scripts/
+
+server:git-basics kailiu$ 
 ```
