@@ -48,3 +48,34 @@ Initial commit
 nothing to commit (create/copy files and use "git add" to track)
 ```
 _This message means every thing is OK, but nothing to commit._
+
+## Adding files
+Copy files to the folders created last step `git-basics`.
+
+```
+git status
+```
+
+
+
+```
+On branch master
+
+Initial commit
+
+nothing to commit (create/copy files and use "git add" to track)
+server:git-basics kailiu$ git status
+On branch master
+
+Initial commit
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+	_css/
+	_scripts/
+	index.html
+
+nothing added to commit but untracked files present (use "git add" to track)
+server:git-basics your_username$ 
+```
