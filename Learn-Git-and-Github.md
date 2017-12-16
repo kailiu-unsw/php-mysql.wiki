@@ -58,7 +58,7 @@ git status
 
 
 
-```
+``` command
 On branch master
 
 Initial commit
