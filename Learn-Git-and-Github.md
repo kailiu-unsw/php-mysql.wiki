@@ -30,3 +30,4 @@ Returns
 ``` command
 Initialized empty Git repository in /Users/your_username/Desktop/repos/git-basics/.git/
 ```
+_There are hidden configuration files created in this folder, you can't see it if the hidden files is not turned on._
