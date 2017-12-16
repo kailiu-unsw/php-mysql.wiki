@@ -24,7 +24,9 @@ Returns
 /Users/your_username/desktop/repos/git-basics
 ```
 ### Initialise Git
-```git init```
+```
+git init
+```
 
 Returns
 ``` command
