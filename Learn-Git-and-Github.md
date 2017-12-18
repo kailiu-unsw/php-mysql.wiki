@@ -387,3 +387,14 @@ Return
 On branch master
 nothing to commit, working tree clean
 ```
+## Creating a branch
+```
+git branch addfonts
+```
+> A branch is created. But it does not switch to the new branch, and it still work on the main branch. If check `git status`,
+
+```
+On branch master
+nothing to commit, working tree clean
+```
+> It still on its mater branch.
