@@ -324,3 +324,24 @@ no changes added to commit (use "git add" and/or "git commit -a")
 > It shows that `index.html` has been changed.
 
 ## Checking differences
+```
+git diff
+```
+Return
+```
+diff --git a/index.html b/index.html
+index 5829ef8..606de78 100755
+--- a/index.html
++++ b/index.html
+@@ -37,7 +37,7 @@ Modernizr.load([
+        // test for media query support, if not load respond.js
+     test : Modernizr.mq('only all'),
+     // If not, load the respond.js file
+-    nope : 'js/respond.min.js' 
++    nope : `_scripts/respond.min.js`
+ }
+ ]); 
+ </script>
+```
+> It shows the difference between the old file and the new file.
+The old file is `js/respond.min.js`, while the new file have been updated to `_scripts/respond.min.js`.
