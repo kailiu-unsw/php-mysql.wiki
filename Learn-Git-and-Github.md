@@ -154,6 +154,7 @@ If you want to add all `html` files
 ```
 git add *.html
 ```
+If you want to add all files,
 ```
 git add .
 ```
