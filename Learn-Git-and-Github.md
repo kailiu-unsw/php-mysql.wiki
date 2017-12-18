@@ -201,3 +201,34 @@ server:git-basics kailiu$
 
 
 ## Make a commit
+```
+git commit
+```
+Returns
+```
+
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch master
+#
+# Initial commit
+#
+# Changes to be committed:
+#       new file:   _css/main.css
+#       new file:   _scripts/modernizr-custom.js
+#       new file:   _scripts/respond.min.js
+#       new file:   _scripts/scripts.js
+#       new file:   _scripts/vendor/jquery-1.10.1.min.js
+#       new file:   _scripts/vendor/modernizr-2.6.2-respond-1.1.0.min.js
+#       new file:   index.html
+#
+~                                                                               
+~                                                                               
+~                                                                               
+~                                                                               
+~                                                                               
+~                                                                               
+"~/Desktop/repos/git-basics/.git/COMMIT_EDITMSG" 17L, 493C
+```
