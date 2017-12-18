@@ -204,7 +204,7 @@ server:git-basics kailiu$
 ```
 git commit
 ```
-Returns
+Return
 ```
 
 
@@ -250,7 +250,7 @@ This is my initial commit in my new Git repo. It's going great so far!
 To save the file in the terminal. Press the `esc` key on the keyboard and type `:wq`.
 
 
-Returns
+Return
 ```
 [master (root-commit) 9c3796e] Initial commit
  7 files changed, 230 insertions(+)
@@ -263,4 +263,18 @@ Returns
  create mode 100755 index.html
 server:git-basics kailiu$ 
 
+```
+Create a plain text file `readme.txt`
+
+Check `git status`
+
+Return
+```
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+	readme.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
 ```
