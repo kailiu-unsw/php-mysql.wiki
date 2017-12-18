@@ -306,3 +306,21 @@ Return
  1 file changed, 3 insertions(+)
  create mode 100644 readme.txt
 ```
+## Modifying Files
+The `index.html` is changed
+
+Check `git status`
+
+Return
+```
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+	modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+> It shows that `index.html` has been changed.
+
+## Checking differences
