@@ -398,3 +398,5 @@ On branch master
 nothing to commit, working tree clean
 ```
 > It still on its mater branch.
+
+## Switching Between Branches
