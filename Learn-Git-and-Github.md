@@ -85,7 +85,7 @@ git add index.html
 ```
 There is no feed back of this command, and use `git status` to check.
 Returns
-``` command
+``` git
 On branch master
 
 Initial commit
@@ -130,3 +130,10 @@ Untracked files:
 
 server:git-basics kailiu$ 
 ```
+
+If you want to add all `html` files
+```
+git add *.html
+```
+
+## Make a commit
