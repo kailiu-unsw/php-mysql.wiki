@@ -154,5 +154,46 @@ If you want to add all `html` files
 ```
 git add *.html
 ```
+```
+git add .
+```
+
+Use `git status` and return
+```
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+
+	new file:   index.html
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+	_css/
+	_scripts/
+
+server:git-basics kailiu$ git add .
+server:git-basics kailiu$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+
+	new file:   _css/main.css
+	new file:   _scripts/modernizr-custom.js
+	new file:   _scripts/respond.min.js
+	new file:   _scripts/scripts.js
+	new file:   _scripts/vendor/jquery-1.10.1.min.js
+	new file:   _scripts/vendor/modernizr-2.6.2-respond-1.1.0.min.js
+	new file:   index.html
+
+server:git-basics kailiu$ 
+```
+
 
 ## Make a commit
