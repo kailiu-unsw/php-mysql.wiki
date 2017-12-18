@@ -261,8 +261,6 @@ Return
  create mode 100755 _scripts/vendor/jquery-1.10.1.min.js
  create mode 100755 _scripts/vendor/modernizr-2.6.2-respond-1.1.0.min.js
  create mode 100755 index.html
-server:git-basics kailiu$ 
-
 ```
 Create a plain text file `readme.txt`
 
@@ -297,4 +295,14 @@ Changes to be committed:
 	new file:   readme.txt
 
 
+```
+
+```
+git commit -m "added a readme file"
+```
+Return
+```
+[master 96d7f97] added a readme file
+ 1 file changed, 3 insertions(+)
+ create mode 100644 readme.txt
 ```
