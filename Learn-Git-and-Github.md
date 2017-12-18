@@ -278,3 +278,23 @@ Untracked files:
 
 nothing added to commit but untracked files present (use "git add" to track)
 ```
+
+```
+git add readme.txt
+```
+
+```
+git status
+```
+
+Return
+
+```
+On branch master
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+	new file:   readme.txt
+
+
+```
