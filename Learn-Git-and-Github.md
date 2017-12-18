@@ -232,3 +232,33 @@ Returns
 ~                                                                               
 "~/Desktop/repos/git-basics/.git/COMMIT_EDITMSG" 17L, 493C
 ```
+
+```
+Initial commit
+
+
+This is my initial commit in my new Git repo. It's going great so far!
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch master
+#
+# Initial commit
+#
+```
+
+Type `:wq` to save the file in the terminal.
+Returns
+```
+[master (root-commit) 9c3796e] Initial commit
+ 7 files changed, 230 insertions(+)
+ create mode 100755 _css/main.css
+ create mode 100755 _scripts/modernizr-custom.js
+ create mode 100755 _scripts/respond.min.js
+ create mode 100755 _scripts/scripts.js
+ create mode 100755 _scripts/vendor/jquery-1.10.1.min.js
+ create mode 100755 _scripts/vendor/modernizr-2.6.2-respond-1.1.0.min.js
+ create mode 100755 index.html
+server:git-basics kailiu$ 
+
+```
