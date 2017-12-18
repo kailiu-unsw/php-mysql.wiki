@@ -248,6 +248,8 @@ This is my initial commit in my new Git repo. It's going great so far!
 ```
 
 To save the file in the terminal. Press the `esc` key on the keyboard and type `:wq`.
+
+
 Returns
 ```
 [master (root-commit) 9c3796e] Initial commit
