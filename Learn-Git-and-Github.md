@@ -345,3 +345,45 @@ index 5829ef8..606de78 100755
 ```
 > It shows the difference between the old file and the new file.
 The old file is `js/respond.min.js`, while the new file have been updated to `_scripts/respond.min.js`.
+```
+git add index.html
+git diff
+```
+Return nothing.
+```
+git diff --staged
+```
+Return
+```
+diff --git a/index.html b/index.html
+index 5829ef8..606de78 100755
+--- a/index.html
++++ b/index.html
+@@ -37,7 +37,7 @@ Modernizr.load([
+        // test for media query support, if not load respond.js
+     test : Modernizr.mq('only all'),
+     // If not, load the respond.js file
+-    nope : 'js/respond.min.js' 
++    nope : '_scripts/respond.min.js' 
+ }
+ ]); 
+ </script>
+```
+
+```
+git commit -m 'updated path for respond.js'
+```
+Return
+```
+[master fac6307] updated path for respond.js
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+```
+git status
+```
+Return
+```
+On branch master
+nothing to commit, working tree clean
+```
