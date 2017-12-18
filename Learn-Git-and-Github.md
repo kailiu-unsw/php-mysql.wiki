@@ -16,7 +16,10 @@ ls
 ```
 rm -r terminal
 ```
-
+### Clear the window
+```
+clear
+```
 # Git Basics
 ## Creating a repo
 Using the Mac `Terminal`
