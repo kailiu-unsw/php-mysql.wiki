@@ -150,3 +150,6 @@ mysqli_close($connection);
 
 ?>
 ```
+## Trouble Shooting
+* `mysqli_connect_errno()`
+* `mysqli_connect_error()`
