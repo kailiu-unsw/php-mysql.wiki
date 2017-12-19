@@ -96,6 +96,15 @@ mysqli_free_result($result_set)
 
 ##  Work with Retrived Data
 * `mysqli_fetch_row` **Results are in a standard array** ['1', 'About Globe Bank', '1', '1'] **Keys are integers** `echo $subject[1]`
-* `mysqli_fetch_assoc` 
-* `mysqli_fetch_array`
+* `mysqli_fetch_assoc` **Results are in an associative array** ['id' => '1', 'menu_name" => 'About Globe Bank', 'position' => '1', 'visible' => '1'] **Keys are column names** `echo $subject['menu_name']`
+* `mysqli_fetch_array` **Results in either or both types of arrays** `MYSQL_NUM`, `MYSQL_ASSOC`, `MYSQL_BOTH`.
+
+```php
+$result = find_all_subject();
+$count = mysqli_num_row($result);
+for ($i = 0; $i < $count; $i++) {
+  $subject = mysqli_fetch_assoc($result);
+  echo $subject['menu_name'];
+}
+```
 
