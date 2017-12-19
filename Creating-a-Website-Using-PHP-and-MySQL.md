@@ -428,8 +428,19 @@ Add new functions to `database.php`
     return $result;
   }
 
+  function find_all_pages(){
+    global $db;
+
+    $sql = "SELECT * FROM pages ";
+    $sql .= "ORDER BY position ASC";
+    $result = mysqli_query($db, $sql);
+    confirm_result_set($result);
+    return $result;
+  }
 ?>
 ```
 **Solution**
 >  Change `"localhost"` to "127.0.0.1".
 Reference https://stackoverflow.com/questions/13769504/mysqlimysqli-hy000-2002-cant-connect-to-local-mysql-server-through-sock
+
+## CRUD with PHP
