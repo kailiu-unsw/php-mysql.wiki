@@ -380,6 +380,21 @@ mysqli_close($connection);
 ### database.php
 Add new functions to `database.php`
 ```php
+<?php
+
+  require_once('db_credentials.php');
+
+  function db_connect() {
+    $connection = mysqli_connect(DB_SERVER, DB_USER, DB_PASS, DB_NAME);
+    confirm_db_connect(); // This is a new function defined in this file.
+    return $connection;
+  }
+
+  function db_disconnect($connection) {
+    if(isset($connection)) {
+      mysqli_close($connection);
+    }
+  }
   function confirm_db_connect() {
     if(mysqli_connect_errno()) {
       $msg = "Database connection failed: ";
@@ -395,6 +410,8 @@ Add new functions to `database.php`
     	exit("Database query failed.");
     }
   }
+
+?>
 ```
 **Solution**
 >  Change `"localhost"` to "127.0.0.1".
