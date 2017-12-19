@@ -540,3 +540,4 @@ $subject = find_subject_by_id($id); //Use the function `find_subject_by_id`
 <b> Subject View </b>
  </div>
 
+### Use form data to create records
