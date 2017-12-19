@@ -162,7 +162,7 @@ Reference: https://stackoverflow.com/questions/33510184/change-mysql-root-passwo
 ## Use PHP to Access MySQL
 ### Creating Files
 
-<img src="https://github.com/kailiu-unsw/php-mysql/blob/master/images/Screen%20Shot%202017-12-13%20at%201.00.35%20pm.png" width="40%" height="40%" />
+<div align="center"> <img src="https://github.com/kailiu-unsw/php-mysql/blob/master/images/Screen%20Shot%202017-12-13%20at%201.00.35%20pm.png" width="40%" height="40%" /> </div>
 
 Firstly, create `database.php`, and  `db_credentials.php` in the **private** folder.
 
