@@ -545,3 +545,53 @@ This is a two page form submission. `new.php` is submitted to `create.php`.
 ``` php
 <form action="<?php echo url_for('/staff/subjects/create.php'); ?>" method="post">
 ```
+creat.php
+``` php
+<?php
+
+require_once('../../../private/initialize.php');
+
+if(is_post_request()) {
+
+  // Handle form values sent by new.php
+
+  $menu_name = $_POST['menu_name'] ?? '';
+  $position = $_POST['position'] ?? '';
+  $visible = $_POST['visible'] ?? '';
+
+  $sql = "INSERT INTO subjects ";
+  $sql .= "(menu_name, position, visible) ";
+  $sql .= "VALUES (";
+  $sql .= "'" . $menu_name . "',";
+  $sql .= "'" . $position . "',";
+  $sql .= "'" . $visible . "'";
+  $sql .= ")";
+  $result = mysqli_query($db, $sql);
+  // For INSERT statements, $resultis true/false
+  if ($result) {
+    $new_id = mysqli_insert_id($db);
+    redirect_to(url_for('/staff/subjects/show.php?id=' . $new_id));
+  } else {
+    // INSERT failed
+    echo mysqli_error($db);
+    db_disconnect($db);
+    exit;
+
+  }
+  //echo "Form parameters<br />";
+  //echo "Menu name: " . $menu_name . "<br />";
+  //echo "Position: " . $position . "<br />";
+  //echo "Visible: " . $visible . "<br />";
+} else {
+  redirect_to(url_for('/staff/subjects/new.php'));
+}
+
+?>
+```
+
+>  A small mistack like `$sql = "VALUES (";` (the corrected one is `$sql .= "VALUES (";` ), could lead to a error.
+
+Error
+```
+You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VALUES ('d','1','0')' at line 1 
+```
