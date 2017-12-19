@@ -541,3 +541,7 @@ $subject = find_subject_by_id($id); //Use the function `find_subject_by_id`
  </div>
 
 ### Use form data to create records
+This is a two page form submission. `new.php` is submitted to `create.php`.
+``` php
+<form action="<?php echo url_for('/staff/subjects/create.php'); ?>" method="post">
+```
