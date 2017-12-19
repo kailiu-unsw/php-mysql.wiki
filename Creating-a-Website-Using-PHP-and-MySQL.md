@@ -112,6 +112,52 @@ SQL ADD INDEX
 ALTER TABLE table
 ADD INDEX index_name (column);
 ```
+## Forget MySQL Password
+* Operating System: `CentOS 7`
+* MySQL
+
+1. Stop MySQL
+```
+systemctl stop mysqld
+```
+2. Set the mySQL environment option
+``` 
+systemctl set-environment MYSQLD_OPTS="--skip-grant-tables"
+```
+3. Start mysql usig the options you just set
+```
+systemctl start mysqld
+```
+4. Login as root
+```
+mysql -u root
+```
+5. Update the root user password with these mysql commands
+```
+mysql> UPDATE mysql.user SET authentication_string = PASSWORD('MyNewPassword')
+    -> WHERE User = 'root' AND Host = 'localhost';
+mysql> FLUSH PRIVILEGES;
+mysql> quit
+```
+6. Stop mysql
+```
+systemctl stop mysqld
+```
+7. Unset the mySQL envitroment option so it starts normally next time
+```
+systemctl unset-environment MYSQLD_OPTS
+```
+8. Start mysql normally:
+```
+systemctl start mysqld
+```
+9. Try to login using your new password:
+```
+mysql -u root -p
+```
+Reference: https://stackoverflow.com/questions/33510184/change-mysql-root-password-on-centos7
+
+***
 
 ## Use PHP to Access MySQL
 ### Creating Files
