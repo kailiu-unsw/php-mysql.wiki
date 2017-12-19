@@ -432,3 +432,4 @@ Add new functions to `database.php`
 ```
 **Solution**
 >  Change `"localhost"` to "127.0.0.1".
+Reference https://stackoverflow.com/questions/13769504/mysqlimysqli-hy000-2002-cant-connect-to-local-mysql-server-through-sock
