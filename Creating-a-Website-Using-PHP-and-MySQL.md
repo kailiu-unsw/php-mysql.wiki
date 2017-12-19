@@ -262,3 +262,17 @@ mysqli_close($connection);
 ## Trouble Shooting
 * `mysqli_connect_errno()`
 * `mysqli_connect_error()`
+### Database connection failed: No such file or directory
+> Database connection failed: No such file or directory (2002)
+``` php
+<?php
+
+define("DB_SERVER", "localhost");
+define("DB_USER", "username");
+define("DB_PASS", "password");
+define("DB_NAME", "database_name");
+
+?>
+```
+**Solution**
+>  Change `"localhost"` to "127.0.0.1".
