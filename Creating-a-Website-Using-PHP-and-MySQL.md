@@ -101,12 +101,14 @@ mysqli_free_result($result_set)
 
 ```php
 $result = find_all_subject();
+
 $count = mysqli_num_row($result);
 for ($i = 0; $i < $count; $i++) {
   $subject = mysqli_fetch_assoc($result);
   echo $subject['menu_name'];
 }
 ```
+
 ```php
 $result = find_all_subjects();
 
