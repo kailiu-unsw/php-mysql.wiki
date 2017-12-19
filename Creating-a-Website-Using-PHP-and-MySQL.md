@@ -413,5 +413,22 @@ Add new functions to `database.php`
 
 ?>
 ```
+### query_functions.php
+``` php
+<?php
+
+  function find_all_subjects() {
+    global $db;
+
+    $sql = "SELECT * FROM subjects ";
+    $sql .= "ORDER BY position ASC";
+    //echo $sql;
+    $result = mysqli_query($db, $sql);
+    confirm_result_set($result); // This line is the new line added.
+    return $result;
+  }
+
+?>
+```
 **Solution**
 >  Change `"localhost"` to "127.0.0.1".
