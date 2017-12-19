@@ -1,11 +1,14 @@
 # PHP + MySQL
 
 ## MySQL Bacis
-### Starting use MySQL
-> Can't login to MySQL on a Mac.
+
+### Login to MySQL
+Can't login MySQL on a mac?
 ```
 export PATH=/usr/local/mysql/bin:/usr/local/bin:$PATH
 ```
+
+### Create, Select and Delete a Database
 ``` mysql
 SHOW DATABASES;
 CREATE DATABASE db_name;
@@ -20,6 +23,7 @@ IDENTIFIED BY ‘password’;
 SHOW GRANTS FOR ‘username’ @ ‘localhost’;
 GRANT ALL PRIVILEGES ON globe_bank.* TO ‘webuser’@‘localhost’ IDENTIFIED BY ’secretpassword’
 ```
+
 ``` mysql
 CREATE TABLE table_name (
 	column_name1 definition,
@@ -28,13 +32,14 @@ CREATE TABLE table_name (
 	options
 );
 ```
+
 ``` mysql
 SHOW TABLES;
 SHOW COLUMNS FROM table_name;
 DROP TABLE table_name;
 ```
 
-> Create a Database Table
+### Create a Database Table
 subjects
 * id: primary key
 * menu_name: string
