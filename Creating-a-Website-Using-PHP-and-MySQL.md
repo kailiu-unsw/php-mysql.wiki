@@ -331,6 +331,7 @@ define("DB_NAME", "database_name");
 ?>
 ```
 ### db_connection_guide.php (with error handling)
+> This file is not a file used in the website, and it is just a guide of MySQL and PHP connection.
 ``` php
 <?php
 
@@ -375,6 +376,25 @@ mysqli_free_result($result_set);
 mysqli_close($connection);
 
 ?>
+```
+### database.php
+Add new functions to `database.php`
+```php
+  function confirm_db_connect() {
+    if(mysqli_connect_errno()) {
+      $msg = "Database connection failed: ";
+      $msg .= mysqli_connect_error();
+      $msg .= " (" . mysqli_connect_errno() . ")";
+      exit($msg);
+      // From step 1 of db_connection_guide.php
+    }
+  }
+
+  function confirm_result_set($result_set) {
+    if (!$result_set) {
+    	exit("Database query failed.");
+    }
+  }
 ```
 **Solution**
 >  Change `"localhost"` to "127.0.0.1".
