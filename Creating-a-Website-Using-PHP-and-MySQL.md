@@ -446,7 +446,7 @@ Reference https://stackoverflow.com/questions/13769504/mysqlimysqli-hy000-2002-c
 <div align="center"> 
 <img src="https://github.com/kailiu-unsw/php-mysql/blob/master/images/subject_page.jpeg" width="100%" height="100%" />
 <br/>
-<b> File Directory </b>
+<b> Subject Pagea </b>
  </div>
 
 ## CRUD with PHP
@@ -537,6 +537,6 @@ $subject = find_subject_by_id($id); //Use the function `find_subject_by_id`
 <div align="center"> 
 <img src="https://github.com/kailiu-unsw/php-mysql/blob/master/images/subject_view.jpeg" width="100%" height="100%" />
 <br/>
-<b> File Directory </b>
+<b> Subject View </b>
  </div>
 
