@@ -446,7 +446,7 @@ Reference https://stackoverflow.com/questions/13769504/mysqlimysqli-hy000-2002-c
 <div align="center"> 
 <img src="https://github.com/kailiu-unsw/php-mysql/blob/master/images/subject_page.jpeg" width="100%" height="100%" />
 <br/>
-<b> Subject Pagea </b>
+<b> Subject Page </b>
  </div>
 
 ## CRUD with PHP
