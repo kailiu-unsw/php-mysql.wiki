@@ -556,12 +556,69 @@ function display_errors($errors=array()) {
 ## Public Folder
 ### /public/staff/index.php
 ```php 
+<?php require_once('../../private/initialize.php'); ?>
 
+<?php $page_title = 'Staff Menu'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+  <div id="main-menu">
+    <h2>Main Menu</h2>
+    <ul>
+      <li><a href="<?php echo url_for('/staff/subjects/index.php'); ?>">Subjects</a></li>
+      <li><a href="<?php echo url_for('/staff/pages/index.php'); ?>">Pages</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
 ```
 
 ### /public/staff/pages/delete.php
 ```php 
+<?php
 
+require_once('../../../private/initialize.php');
+
+if(!isset($_GET['id'])) {
+  redirect_to(url_for('/staff/pages/index.php'));
+}
+$id = $_GET['id'];
+
+if(is_post_request()) {
+
+  $result = delete_page($id);
+  redirect_to(url_for('/staff/pages/index.php'));
+
+} else {
+  $page = find_page_by_id($id);
+}
+
+?>
+
+<?php $page_title = 'Delete Page'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+
+  <a class="back-link" href="<?php echo url_for('/staff/pages/index.php'); ?>">&laquo; Back to List</a>
+
+  <div class="page delete">
+    <h1>Delete Page</h1>
+    <p>Are you sure you want to delete this page?</p>
+    <p class="item"><?php echo h($page['menu_name']); ?></p>
+
+    <form action="<?php echo url_for('/staff/pages/delete.php?id=' . h(u($page['id']))); ?>" method="post">
+      <div id="operations">
+        <input type="submit" name="commit" value="Delete Page" />
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
 ```
 
 ### /public/staff/pages/edit.php
@@ -571,31 +628,833 @@ function display_errors($errors=array()) {
 
 ### /public/staff/pages/index.php
 ```php 
+<?php
 
+require_once('../../../private/initialize.php');
+
+if(!isset($_GET['id'])) {
+  redirect_to(url_for('/staff/pages/index.php'));
+}
+$id = $_GET['id'];
+
+if(is_post_request()) {
+
+  // Handle form values sent by new.php
+
+  $page = [];
+  $page['id'] = $id;
+  $page['subject_id'] = $_POST['subject_id'] ?? '';
+  $page['menu_name'] = $_POST['menu_name'] ?? '';
+  $page['position'] = $_POST['position'] ?? '';
+  $page['visible'] = $_POST['visible'] ?? '';
+  $page['content'] = $_POST['content'] ?? '';
+
+  $result = update_page($page);
+  if($result === true) {
+    redirect_to(url_for('/staff/pages/show.php?id=' . $id));
+  } else {
+    $errors = $result;
+  }
+
+} else {
+
+  $page = find_page_by_id($id);
+
+}
+
+$page_set = find_all_pages();
+$page_count = mysqli_num_rows($page_set);
+mysqli_free_result($page_set);
+
+?>
+
+<?php $page_title = 'Edit Page'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+
+  <a class="back-link" href="<?php echo url_for('/staff/pages/index.php'); ?>">&laquo; Back to List</a>
+
+  <div class="page edit">
+    <h1>Edit Page</h1>
+
+    <?php echo display_errors($errors); ?>
+
+    <form action="<?php echo url_for('/staff/pages/edit.php?id=' . h(u($id))); ?>" method="post">
+      <dl>
+        <dt>Subject</dt>
+        <dd>
+          <select name="subject_id">
+          <?php
+            $subject_set = find_all_subjects();
+            while($subject = mysqli_fetch_assoc($subject_set)) {
+              echo "<option value=\"" . h($subject['id']) . "\"";
+              if($page["subject_id"] == $subject['id']) {
+                echo " selected";
+              }
+              echo ">" . h($subject['menu_name']) . "</option>";
+            }
+            mysqli_free_result($subject_set);
+          ?>
+          </select>
+        </dd>
+      </dl>
+      <dl>
+        <dt>Menu Name</dt>
+        <dd><input type="text" name="menu_name" value="<?php echo h($page['menu_name']); ?>" /></dd>
+      </dl>
+      <dl>
+        <dt>Position</dt>
+        <dd>
+          <select name="position">
+            <?php
+              for($i=1; $i <= $page_count; $i++) {
+                echo "<option value=\"{$i}\"";
+                if($page["position"] == $i) {
+                  echo " selected";
+                }
+                echo ">{$i}</option>";
+              }
+            ?>
+          </select>
+        </dd>
+      </dl>
+      <dl>
+        <dt>Visible</dt>
+        <dd>
+          <input type="hidden" name="visible" value="0" />
+          <input type="checkbox" name="visible" value="1"<?php if($page['subject_id'] == "1") { echo " checked"; } ?> />
+        </dd>
+      </dl>
+      <dl>
+        <dt>Content</dt>
+        <dd>
+          <textarea name="content" cols="60" rows="10"><?php echo h($page['content']); ?></textarea>
+        </dd>
+      </dl>
+      <div id="operations">
+        <input type="submit" value="Edit Page" />
+      </div>
+    </form>
+
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
 ```
 
+### /public/staff/pages/index.php
+```php 
+<?php require_once('../../../private/initialize.php'); ?>
+
+<?php
+
+  $page_set = find_all_pages();
+
+?>
+
+<?php $page_title = 'Pages'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+  <div class="pages listing">
+    <h1>Pages</h1>
+
+    <div class="actions">
+      <a class="action" href="<?php echo url_for('/staff/pages/new.php'); ?>">Create New Page</a>
+    </div>
+
+  	<table class="list">
+  	  <tr>
+        <th>ID</th>
+        <th>Subject</th>
+        <th>Position</th>
+        <th>Visible</th>
+  	    <th>Name</th>
+  	    <th>&nbsp;</th>
+  	    <th>&nbsp;</th>
+        <th>&nbsp;</th>
+  	  </tr>
+
+      <?php while($page = mysqli_fetch_assoc($page_set)) { ?>
+        <?php $subject = find_subject_by_id($page['subject_id']); ?>
+        <tr>
+          <td><?php echo h($page['id']); ?></td>
+          <td><?php echo h($subject['menu_name']); ?></td>
+          <td><?php echo h($page['position']); ?></td>
+          <td><?php echo $page['visible'] == 1 ? 'true' : 'false'; ?></td>
+    	    <td><?php echo h($page['menu_name']); ?></td>
+          <td><a class="action" href="<?php echo url_for('/staff/pages/show.php?id=' . h(u($page['id']))); ?>">View</a></td>
+          <td><a class="action" href="<?php echo url_for('/staff/pages/edit.php?id=' . h(u($page['id']))); ?>">Edit</a></td>
+          <td><a class="action" href="<?php echo url_for('/staff/pages/delete.php?id=' . h(u($page['id']))); ?>">Delete</a></td>
+    	  </tr>
+      <?php } ?>
+  	</table>
+
+    <?php mysqli_free_result($page_set); ?>
+
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
+```
 ### /public/staff/pages/new.php
 ```php 
+<?php
 
+require_once('../../../private/initialize.php');
+
+if(is_post_request()) {
+
+  $page = [];
+  $page['subject_id'] = $_POST['subject_id'] ?? '';
+  $page['menu_name'] = $_POST['menu_name'] ?? '';
+  $page['position'] = $_POST['position'] ?? '';
+  $page['visible'] = $_POST['visible'] ?? '';
+  $page['content'] = $_POST['content'] ?? '';
+
+  $result = insert_page($page);
+  if($result === true) {
+    $new_id = mysqli_insert_id($db);
+    redirect_to(url_for('/staff/pages/show.php?id=' . $new_id));
+  } else {
+    $errors = $result;
+  }
+
+} else {
+
+  $page = [];
+  $page['subject_id'] = '';
+  $page['menu_name'] = '';
+  $page['position'] = '';
+  $page['visible'] = '';
+  $page['content'] = '';
+
+}
+
+$page_set = find_all_pages();
+$page_count = mysqli_num_rows($page_set) + 1;
+mysqli_free_result($page_set);
+
+?>
+
+<?php $page_title = 'Create Page'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+
+  <a class="back-link" href="<?php echo url_for('/staff/pages/index.php'); ?>">&laquo; Back to List</a>
+
+  <div class="page new">
+    <h1>Create Page</h1>
+
+    <?php echo display_errors($errors); ?>
+
+    <form action="<?php echo url_for('/staff/pages/new.php'); ?>" method="post">
+      <dl>
+        <dt>Subject</dt>
+        <dd>
+          <select name="subject_id">
+          <?php
+            $subject_set = find_all_subjects();
+            while($subject = mysqli_fetch_assoc($subject_set)) {
+              echo "<option value=\"" . h($subject['id']) . "\"";
+              if($page["subject_id"] == $subject['id']) {
+                echo " selected";
+              }
+              echo ">" . h($subject['menu_name']) . "</option>";
+            }
+            mysqli_free_result($subject_set);
+          ?>
+          </select>
+        </dd>
+      </dl>
+      <dl>
+        <dt>Menu Name</dt>
+        <dd><input type="text" name="menu_name" value="<?php echo h($page['menu_name']); ?>" /></dd>
+      </dl>
+      <dl>
+        <dt>Position</dt>
+        <dd>
+          <select name="position">
+            <?php
+              for($i=1; $i <= $page_count; $i++) {
+                echo "<option value=\"{$i}\"";
+                if($page["position"] == $i) {
+                  echo " selected";
+                }
+                echo ">{$i}</option>";
+              }
+            ?>
+          </select>
+        </dd>
+      </dl>
+      <dl>
+        <dt>Visible</dt>
+        <dd>
+          <input type="hidden" name="visible" value="0" />
+          <input type="checkbox" name="visible" value="1"<?php if($page['subject_id'] == "1") { echo " checked"; } ?> />
+        </dd>
+      </dl>
+      <dl>
+        <dt>Content</dt>
+        <dd>
+          <textarea name="content" cols="60" rows="10"><?php echo h($page['content']); ?></textarea>
+        </dd>
+      </dl>
+      <div id="operations">
+        <input type="submit" value="Create Page" />
+      </div>
+    </form>
+
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
 ```
 
 ### /public/staff/pages/show.php
 ```php 
+<?php require_once('../../../private/initialize.php'); ?>
 
+<?php
+// $id = isset($_GET['id']) ? $_GET['id'] : '1';
+$id = $_GET['id'] ?? '1'; // PHP > 7.0
+
+$page = find_page_by_id($id);
+
+?>
+
+<?php $page_title = 'Show Page'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+
+  <a class="back-link" href="<?php echo url_for('/staff/pages/index.php'); ?>">&laquo; Back to List</a>
+
+  <div class="page show">
+
+    <h1>Page: <?php echo h($page['menu_name']); ?></h1>
+
+    <div class="attributes">
+      <?php $subject = find_subject_by_id($page['subject_id']); ?>
+      <dl>
+        <dt>Subject</dt>
+        <dd><?php echo h($subject['menu_name']); ?></dd>
+      </dl>
+      <dl>
+        <dt>Menu Name</dt>
+        <dd><?php echo h($page['menu_name']); ?></dd>
+      </dl>
+      <dl>
+        <dt>Position</dt>
+        <dd><?php echo h($page['position']); ?></dd>
+      </dl>
+      <dl>
+        <dt>Visible</dt>
+        <dd><?php echo $page['visible'] == '1' ? 'true' : 'false'; ?></dd>
+      </dl>
+      <dl>
+        <dt>Content</dt>
+        <dd><?php echo h($page['content']); ?></dd>
+      </dl>
+    </div>
+
+
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
 ```
 
 ### /public/staff/subjects/delete.php
 ```php 
+<?php
 
+require_once('../../../private/initialize.php');
+
+if(!isset($_GET['id'])) {
+  redirect_to(url_for('/staff/subjects/index.php'));
+}
+$id = $_GET['id'];
+
+if(is_post_request()) {
+
+  $result = delete_subject($id);
+  redirect_to(url_for('/staff/subjects/index.php'));
+
+} else {
+  $subject = find_subject_by_id($id);
+}
+
+?>
+
+<?php $page_title = 'Delete Subject'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+
+  <a class="back-link" href="<?php echo url_for('/staff/subjects/index.php'); ?>">&laquo; Back to List</a>
+
+  <div class="subject delete">
+    <h1>Delete Subject</h1>
+    <p>Are you sure you want to delete this subject?</p>
+    <p class="item"><?php echo h($subject['menu_name']); ?></p>
+
+    <form action="<?php echo url_for('/staff/subjects/delete.php?id=' . h(u($subject['id']))); ?>" method="post">
+      <div id="operations">
+        <input type="submit" name="commit" value="Delete Subject" />
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
+
+```
+
+### /public/staff/subjects/edit.php
+``` php
+<?php
+
+require_once('../../../private/initialize.php');
+
+if(!isset($_GET['id'])) {
+  redirect_to(url_for('/staff/subjects/index.php'));
+}
+$id = $_GET['id'];
+
+if(is_post_request()) {
+
+  // Handle form values sent by new.php
+
+  $subject = [];
+  $subject['id'] = $id;
+  $subject['menu_name'] = $_POST['menu_name'] ?? '';
+  $subject['position'] = $_POST['position'] ?? '';
+  $subject['visible'] = $_POST['visible'] ?? '';
+
+  $result = update_subject($subject);
+  if($result === true) {
+    redirect_to(url_for('/staff/subjects/show.php?id=' . $id));
+  } else {
+    $errors = $result;
+    //var_dump($errors);
+  }
+
+} else {
+
+  $subject = find_subject_by_id($id);
+
+}
+
+$subject_set = find_all_subjects();
+$subject_count = mysqli_num_rows($subject_set);
+mysqli_free_result($subject_set);
+
+?>
+
+<?php $page_title = 'Edit Subject'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+
+  <a class="back-link" href="<?php echo url_for('/staff/subjects/index.php'); ?>">&laquo; Back to List</a>
+
+  <div class="subject edit">
+    <h1>Edit Subject</h1>
+
+    <?php echo display_errors($errors); ?>
+
+    <form action="<?php echo url_for('/staff/subjects/edit.php?id=' . h(u($id))); ?>" method="post">
+      <dl>
+        <dt>Menu Name</dt>
+        <dd><input type="text" name="menu_name" value="<?php echo h($subject['menu_name']); ?>" /></dd>
+      </dl>
+      <dl>
+        <dt>Position</dt>
+        <dd>
+          <select name="position">
+          <?php
+            for($i=1; $i <= $subject_count; $i++) {
+              echo "<option value=\"{$i}\"";
+              if($subject["position"] == $i) {
+                echo " selected";
+              }
+              echo ">{$i}</option>";
+            }
+          ?>
+          </select>
+        </dd>
+      </dl>
+      <dl>
+        <dt>Visible</dt>
+        <dd>
+          <input type="hidden" name="visible" value="0" />
+          <input type="checkbox" name="visible" value="1"<?php if($subject['visible'] == "1") { echo " checked"; } ?> />
+        </dd>
+      </dl>
+      <div id="operations">
+        <input type="submit" value="Edit Subject" />
+      </div>
+    </form>
+
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
+
+```
+### /public/staff/subjects/index.php
+``` php
+<?php require_once('../../../private/initialize.php'); ?>
+
+<?php
+
+  $subject_set = find_all_subjects();
+
+?>
+
+<?php $page_title = 'Subjects'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+  <div class="subjects listing">
+    <h1>Subjects</h1>
+
+    <div class="actions">
+      <a class="action" href="<?php echo url_for('/staff/subjects/new.php'); ?>">Create New Subject</a>
+    </div>
+
+  	<table class="list">
+  	  <tr>
+        <th>ID</th>
+        <th>Position</th>
+        <th>Visible</th>
+  	    <th>Name</th>
+  	    <th>&nbsp;</th>
+  	    <th>&nbsp;</th>
+        <th>&nbsp;</th>
+  	  </tr>
+
+      <?php while($subject = mysqli_fetch_assoc($subject_set)) { ?>
+        <tr>
+          <td><?php echo h($subject['id']); ?></td>
+          <td><?php echo h($subject['position']); ?></td>
+          <td><?php echo $subject['visible'] == 1 ? 'true' : 'false'; ?></td>
+    	    <td><?php echo h($subject['menu_name']); ?></td>
+          <td><a class="action" href="<?php echo url_for('/staff/subjects/show.php?id=' . h(u($subject['id']))); ?>">View</a></td>
+          <td><a class="action" href="<?php echo url_for('/staff/subjects/edit.php?id=' . h(u($subject['id']))); ?>">Edit</a></td>
+          <td><a class="action" href="<?php echo url_for('/staff/subjects/delete.php?id=' . h(u($subject['id']))); ?>">Delete</a></td>
+    	  </tr>
+      <?php } ?>
+  	</table>
+
+    <?php
+      mysqli_free_result($subject_set);
+    ?>
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
+```
+
+### /public/staff/subjects/new.php
+``` php
+<?php
+
+require_once('../../../private/initialize.php');
+
+if(is_post_request()) {
+
+  $subject = [];
+  $subject['menu_name'] = $_POST['menu_name'] ?? '';
+  $subject['position'] = $_POST['position'] ?? '';
+  $subject['visible'] = $_POST['visible'] ?? '';
+
+  $result = insert_subject($subject);
+  if($result === true) {
+    $new_id = mysqli_insert_id($db);
+    redirect_to(url_for('/staff/subjects/show.php?id=' . $new_id));
+  } else {
+    $errors = $result;
+  }
+
+} else {
+  // display the blank form
+  $subject = [];
+  $subject["menu_name"] = '';
+  $subject["position"] = $subject_count;
+  $subject["visible"] = '';
+}
+
+$subject_set = find_all_subjects();
+$subject_count = mysqli_num_rows($subject_set) + 1;
+mysqli_free_result($subject_set);
+
+?>
+
+<?php $page_title = 'Create Subject'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+
+  <a class="back-link" href="<?php echo url_for('/staff/subjects/index.php'); ?>">&laquo; Back to List</a>
+
+  <div class="subject new">
+    <h1>Create Subject</h1>
+
+    <?php echo display_errors($errors); ?>
+
+    <form action="<?php echo url_for('/staff/subjects/new.php'); ?>" method="post">
+      <dl>
+        <dt>Menu Name</dt>
+        <dd><input type="text" name="menu_name" value="<?php echo $subject['menu_name']; ?>" /></dd>
+      </dl>
+      <dl>
+        <dt>Position</dt>
+        <dd>
+          <select name="position">
+          <?php
+            for($i=1; $i <= $subject_count; $i++) {
+              echo "<option value=\"{$i}\"";
+              if($subject["position"] == $i) {
+                echo " selected";
+              }
+              echo ">{$i}</option>";
+            }
+          ?>
+          </select>
+        </dd>
+      </dl>
+      <dl>
+        <dt>Visible</dt>
+        <dd>
+          <input type="hidden" name="visible" value="0" />
+          <input type="checkbox" name="visible" value="1"<?php echo if($subject['visible'] == 1) { echo " checked"}; ?> />
+        </dd>
+      </dl>
+      <div id="operations">
+        <input type="submit" value="Create Subject" />
+      </div>
+    </form>
+
+  </div>
+
+</div>
+
+<?php include(SHARED_PATH . '/staff_footer.php'); ?>
+```
+
+### /public/staff/subjects/show.php
+``` php
+<?php require_once('../../../private/initialize.php'); ?>
+
+<?php
+// $id = isset($_GET['id']) ? $_GET['id'] : '1';
+$id = $_GET['id'] ?? '1'; // PHP > 7.0
+
+$subject = find_subject_by_id($id);
+
+?>
+
+<?php $page_title = 'Show Subject'; ?>
+<?php include(SHARED_PATH . '/staff_header.php'); ?>
+
+<div id="content">
+
+  <a class="back-link" href="<?php echo url_for('/staff/subjects/index.php'); ?>">&laquo; Back to List</a>
+
+  <div class="subject show">
+
+    <h1>Subject: <?php echo h($subject['menu_name']); ?></h1>
+
+    <div class="attributes">
+      <dl>
+        <dt>Menu Name</dt>
+        <dd><?php echo h($subject['menu_name']); ?></dd>
+      </dl>
+      <dl>
+        <dt>Position</dt>
+        <dd><?php echo h($subject['position']); ?></dd>
+      </dl>
+      <dl>
+        <dt>Visible</dt>
+        <dd><?php echo $subject['visible'] == '1' ? 'true' : 'false'; ?></dd>
+      </dl>
+    </div>
+
+  </div>
+
+</div>
 ```
 
 ## Style Sheets
 ### /public/stylesheets/staff.css
 ```css 
+html {
+  height: 100%;
+  width: 100%;
+}
 
+body {
+  height: 980px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  width: 980px;
+  height: 40px;
+  margin: 0 0 10px 0;
+  padding: 0;
+  background: #0055DD;
+  color: white;
+}
+
+header h1 {
+  margin: 0;
+  padding: 5px;
+  font-size: 20px;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+navigation {
+  width: 980px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+navigation ul {
+  width: 980px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+navigation ul li {
+  display: inline;
+  margin-right: 1em;
+}
+
+#content {
+  width: 920px;
+  min-height: 500px;
+  padding: 0 30px;
+}
+
+footer {
+  width: 940px;
+  height: 20px;
+  margin: 0 0 10px 0;
+  padding: 10px 20px;
+  background: #0055DD;
+  color: white;
+}
+
+/* Actions */
+
+.actions {
+  margin-bottom: 1em;
+}
+
+
+/* Lists */
+
+table {
+  border-collapse: collapse;
+  vertical-align: top;
+}
+
+table.list {
+  width: 100%;
+}
+
+table.list tr td {
+  border: 1px solid #999999;
+}
+
+table.list tr th {
+  border: 1px solid #0055DD;
+  background: #0055DD;
+  color: white;
+  text-align: left;
+}
+
+/* Forms */
+
+dl {
+  clear: both;
+  overflow: hidden;
+  margin: 0.5em 0;
+}
+
+dt {
+  float: left;
+  font-weight: bold;
+  width: 125px;
+}
+
+dd {
+  float: left;
+  margin-left: 1em;
+}
+
+#operations {
+  clear: both;
+  margin: 1em 0 1em 75px;
+}
+
+/* Errors */
+
+.errors {
+  display: inline-block;
+  border: 2px solid red;
+  color: red;
+  padding: 1em;
+  margin-bottom: 1em;
+}
+
+.errors ul {
+  margin-bottom: 0;
+  padding-left: 1em;
+}
 ```
 
 ### globe_bank.sql
 ```sql 
+DROP TABLE IF EXISTS `pages`;
+CREATE TABLE `pages` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `subject_id` int(11) DEFAULT NULL,
+  `menu_name` varchar(255) DEFAULT NULL,
+  `position` int(3) DEFAULT NULL,
+  `visible` tinyint(1) DEFAULT NULL,
+  `content` text,
+  PRIMARY KEY (`id`),
+  KEY `fk_subject_id` (`subject_id`)
+);
 
+INSERT INTO `pages` VALUES (1,1,'Globe Bank',1,1,NULL),(2,1,'History',2,1,NULL),(3,1,'Leadership',3,1,NULL),(4,1,'Contact Us',4,1,NULL),(5,2,'Banking',1,1,NULL),(6,2,'Credit Cards',2,1,NULL),(7,2,'Mortgages',3,1,NULL),(8,3,'Checking',1,1,NULL),(9,3,'Loans',2,1,NULL),(10,3,'Merchant Services',3,1,NULL);
+
+DROP TABLE IF EXISTS `subjects`;
+CREATE TABLE `subjects` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `menu_name` varchar(255) DEFAULT NULL,
+  `position` int(3) DEFAULT NULL,
+  `visible` tinyint(1) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+);
+
+INSERT INTO `subjects` VALUES (1,'About Globe Bank',1,1),(2,'Consumer',2,1),(3,'Small Business',3,0),(5,'Commercial',4,1);
 ```
