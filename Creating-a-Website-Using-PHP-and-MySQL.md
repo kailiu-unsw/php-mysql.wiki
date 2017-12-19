@@ -1,4 +1,113 @@
 # PHP + MySQL
+
+## MySQL Bacis
+### Starting use MySQL
+> Can't login to MySQL on a Mac.
+```
+export PATH=/usr/local/mysql/bin:/usr/local/bin:$PATH
+```
+``` mysql
+SHOW DATABASES;
+CREATE DATABASE db_name;
+USE db_name;
+DROP DATABASE db_name;
+```
+
+``` mysql
+GRANT ALL PRIVILEGES ON db_name.*
+TO ‘username’@‘localhost’
+IDENTIFIED BY ‘password’;
+SHOW GRANTS FOR ‘username’ @ ‘localhost’;
+GRANT ALL PRIVILEGES ON globe_bank.* TO ‘webuser’@‘localhost’ IDENTIFIED BY ’secretpassword’
+```
+``` mysql
+CREATE TABLE table_name (
+	column_name1 definition,
+	column_name2 definition,
+	column_name3 definition,
+	options
+);
+```
+``` mysql
+SHOW TABLES;
+SHOW COLUMNS FROM table_name;
+DROP TABLE table_name;
+```
+
+> Create a Database Table
+subjects
+* id: primary key
+* menu_name: string
+* position: integer
+* visible: boolean
+
+``` mysql
+CREATE TABLE subjects (
+	id INT(11) NOT NULL AUTO_INCREMENT
+	menu_name VARCHAR(255),
+	position INT(3),
+	visible TINYINT(1),
+	PRIMARY KEY (id)
+);
+```
+
+### CRUD
+* Create
+* Read
+* Update
+* Delete
+
+``` mysql
+SQL SELECT (Read)
+SELECT *
+FROM table
+WHERE column1 = ‘some_text’
+ORDER BY column1 ASC;
+
+SQL INSERT(Create)
+INSERT INTO table(col1, col2, col3)
+VALUES(val1, val2, val3);
+
+SQL UPDATE(Update)
+UPDATE TABLE
+SET col1 = ‘this’, col2 = ‘that’
+WHERE id = 1;
+
+SQL DELETE(Delete)
+DELETE FROM table
+WHERE id = 1;
+
+Populate a MySQL table
+SELECT * FROM subjects
+```
+
+``` mysql
+INSERT INTO subjects (id, menu_name, position, visible) VALUES (1, ‘About Globe Bank’, 1, 1);
+
+INSERT INTO subjects (menu_name, position, visible) VALUES (‘About Globe Bank’, 2, 1);
+Better use this one!
+```
+
+``` mysql
+SELECT * FROM subjects WHERE id=2;
+
+SELECT * FROM subjects WHERE position = 3 AND visible=1;
+```
+
+``` mysql
+UPDATE subjects SET position =‘4’ WHERE id=3;
+```
+
+``` mysql
+DELETE FROM subjects WHERE id=4 LIMIT 1;
+```
+
+```mysql
+SQL ADD INDEX
+ALTER TABLE table
+ADD INDEX index_name (column);
+```
+
 ## Use PHP to Access MySQL
 ### Creating Files
 ![File Directory](https://github.com/kailiu-unsw/php-mysql/blob/master/images/Screen%20Shot%202017-12-13%20at%201.00.35%20pm.png?raw=true)
@@ -153,4 +262,3 @@ mysqli_close($connection);
 ## Trouble Shooting
 * `mysqli_connect_errno()`
 * `mysqli_connect_error()`
-
