@@ -1,6 +1,8 @@
 # PHP + MySQL
 ## Use PHP to Access MySQL
 ### Creating Files
+![File Directory](https://github.com/kailiu-unsw/php-mysql/blob/master/images/Screen%20Shot%202017-12-13%20at%201.00.35%20pm.png?raw=true)
+
 Firstly, create `database.php`, and  `db_credentials.php` in the **private** folder.
 
 ### db_credentials.php
