@@ -107,4 +107,10 @@ for ($i = 0; $i < $count; $i++) {
   echo $subject['menu_name'];
 }
 ```
+```php
+$result = find_all_subjects();
 
+while($subject = mysqli_fetch_assoc($result)) {
+  echo $subject ['menu_name'];
+}
+```
