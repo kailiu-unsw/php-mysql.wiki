@@ -595,3 +595,26 @@ Error
 ```
 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VALUES ('d','1','0')' at line 1 
 ```
+### SQL Update (Update)
+``` php
+UPDATE table
+SET col1 = 'this', col2 = 'that'
+WHERE id = 1;
+```
+* Use UPDATE query
+* Updating a single record requires subjects.id
+* Usually from form data
+* Return true or false
+
+Nomally, we want the record to be displayed when we tried to edit something on the website.
+
+<div align="center"> 
+<img src="https://github.com/kailiu-unsw/php-mysql/blob/master/images/Screen%20Shot%202017-12-20%20at%205.01.09%20pm.png?raw=true" width="40%" height="40%" />
+<br/>
+<b> Record displayed when we edit something </b>
+ </div>
+
+``` php
+$subject = find_subject_by_id($id);
+<input type="text" name="menu_name" value="<?php echo h($subject['menu_name']); ?>" />
+```
