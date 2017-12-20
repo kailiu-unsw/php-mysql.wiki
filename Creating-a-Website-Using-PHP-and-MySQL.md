@@ -688,3 +688,7 @@ if(is_post_request()) {
 
 <?php include(SHARED_PATH . '/staff_footer.php'); ?>
 ```
+Bugs made in this section
+1. Forget to add `$subject['id'] = $id;`. => The page is unable to load.
+2. Forget to add `;` in the line `    redirect_to(url_for('/staff/subjects/show.php?id' . $id));` => The page is unable to load.
+3.
