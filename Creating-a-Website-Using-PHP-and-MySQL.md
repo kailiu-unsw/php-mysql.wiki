@@ -696,4 +696,4 @@ Bugs in this section
 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ''edited_name', position'1', visible'1', WHERE id='5' LIMIT 1' at line 1
 ```
 4. Didn't add `=`. `  $sql .= "menu_name='" . $subject['menu_name'] . "', ";` => mysqli syntax error.
-5.
+5. Forget to add `=`. `    redirect_to(url_for('/staff/subjects/show.php?id=' . $id));` The database could update back couldn't send back to `show.php` correctly.
