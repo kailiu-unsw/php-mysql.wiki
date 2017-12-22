@@ -787,3 +787,24 @@ if(is_post_request()) {
 ```
 
 ### Form options form database data
+The from only support one number "1".
+``` php
+<select name="position">
+  <option value="1"<?php if($subject['position'] == "1") { echo " selected"; } ?>>1</option>
+</select>
+```
+
+
+``` php
+<select name="position">
+<?php
+  for($i=1; $i <= $subject_count; $i++) {
+    echo "<option value=\"{$i}\"";
+    if($subject["position"] == $i) {
+      echo " selected";
+    }
+    echo ">{$i}</option>";
+  }
+?>
+</select>
+```
