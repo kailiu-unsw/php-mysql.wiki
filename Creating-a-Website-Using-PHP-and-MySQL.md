@@ -938,12 +938,17 @@ Before
 After
 ``` php
 <?php
+<?php
 
   function find_all_subjects() {
 
   }
 
   function find_subject_by_id($id) {
+
+  }
+
+  function insert_subject($subject) {
 
   }
 
