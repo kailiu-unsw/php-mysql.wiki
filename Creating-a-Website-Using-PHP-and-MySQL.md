@@ -824,7 +824,7 @@ if(is_post_request()) {
   redirect_to(url_for('/staff/subjects/show.php?id=' . $id));
 
 } else {
-
+  // if it is get request instead of postrequest.
   $subject = find_subject_by_id($id);
 
   $subject_set = find_all_subjects();
