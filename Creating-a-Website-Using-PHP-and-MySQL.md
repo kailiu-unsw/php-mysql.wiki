@@ -925,3 +925,35 @@ if(is_post_request()) {
 
 ?>
 ```
+
+### query_functions.php
+
+Before
+``` php
+  function insert_subject($menu_name, $position, $visible) {
+
+  }
+```
+
+After
+``` php
+<?php
+
+  function find_all_subjects() {
+
+  }
+
+  function find_subject_by_id($id) {
+
+  }
+
+  function update_subject($subject) {
+
+  }
+
+  function find_all_pages() {
+
+  }
+
+?>
+```
