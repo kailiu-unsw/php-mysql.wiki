@@ -876,7 +876,6 @@ $subject["position"] = $subject_count;
 Before
 
 ``` php
-``` php
 <?php
 
 require_once('../../../private/initialize.php');
@@ -898,9 +897,9 @@ if(is_post_request()) {
 }
 
 ?>
-```
 
 ```
+
 After
 
 ``` php
