@@ -961,3 +961,28 @@ After
 
 ?>
 ```
+
+Deleta a Record
+* Use DELETE query
+* Deleting a single record requires `subjects.id`
+* Form is optional; POST is best practice
+* Returns true or false
+``` php
+if(is_post_request()) {
+  $sql = "DELETE FROM subjects ";
+  $sql .= "WHERE id='" . $id . "' ";
+  $sql .= "LIMIT 1";
+  $result = mysqli_query($db, $sql);
+
+  // For DELETE statements, $result is true/false
+  if($result) {
+    redirect_to(url_for('/staff/subjects/index.php'));
+  } else {
+    // DELETE failed
+    echo mysqli_error($db);
+    db_disconnect($db);
+    exit;
+  }
+
+}
+```
