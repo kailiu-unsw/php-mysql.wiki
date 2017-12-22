@@ -938,7 +938,6 @@ Before
 After
 ``` php
 <?php
-<?php
 
   function find_all_subjects() {
 
