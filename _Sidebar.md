@@ -28,4 +28,17 @@
 ### Nesting Related Resources
 
 ## Others
+### PHP Data and Time Essential Training
+### Learning the Standard PHP Library
+### Mail with Swift Mailer
+### Creating Secure Website
+### Uploading files securely
+### Ajax with PHP
+### Managing Persistent Sessions
+### Expoting Data to Files
+### PHP: Performance Optimisation
+### Linux for PHP Developers
+### Learning Symfony 3 
+### PHP: Strit Data Types
 ### Use git and GitHub
+### Advanced PHP: Debugging Techiniques
