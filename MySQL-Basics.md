@@ -1,5 +1,3 @@
-# PHP + MySQL
-
 ## MySQL Bacis
 
 ### Login to MySQL
