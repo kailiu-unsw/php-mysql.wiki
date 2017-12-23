@@ -7,7 +7,7 @@
 
 ### MySQL Basics
 
-### Use PHP to Access MySQL
+### [Use PHP to Access MySQL](https://github.com/kailiu-unsw/php-mysql/wiki/Use-PHP-to-Access-MySQL)
 
 ### [CURD with PHP](https://github.com/kailiu-unsw/php-mysql/wiki/CURD-with-PHP)
 
