@@ -17,7 +17,7 @@
 
 ## PHP with MySQL 2
 
-### Build Dynamic Content Navigation
+### [Build Dynamic Content Navigation](https://github.com/kailiu-unsw/php-mysql/wiki/Build-Dynamic-Content-Navigation)
 
 ### Use Context and Options
 
