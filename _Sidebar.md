@@ -12,7 +12,6 @@
 ### [CURD with PHP](https://github.com/kailiu-unsw/php-mysql/wiki/CURD-with-PHP)
 
 ### [Validate Data with PHP](https://github.com/kailiu-unsw/php-mysql/wiki/Validate-Data-with-PHP)
-[Lynda.com](https://www.lynda.com/PHP-tutorials/Common-data-validation-types/587674/623995-4.html?autoplay=true)
 
 ### Prevent SQL Injection
 
