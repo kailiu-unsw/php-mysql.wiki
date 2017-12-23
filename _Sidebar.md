@@ -1,7 +1,31 @@
-## Sidebar
-1. HTML
-1. PHP and MySQL
-1. PHP and MySQL
+## PHP with MySQL 1
+### Build Web Pages with PHP
 
-***
-Git and Github
+### Headers and Redirects
+
+### Build Forms with PHP
+
+### MySQL Basics
+
+### Use PHP to Access MySQL
+
+### CRUD with PHP
+
+### Validate Data with PHP
+
+### Prevent SQL Injection
+
+## PHP with MySQL 2
+
+### Build Dynamic Content Navigation
+
+### Use Context and Options
+
+### Cookies and Sessions
+
+### Regulate Pages Access
+
+### Nesting Related Resources
+
+## Others
+### Use git and GitHub
