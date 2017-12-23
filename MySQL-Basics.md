@@ -112,7 +112,11 @@ ADD INDEX index_name (column);
 ```
 
 ## Import subjects and pages tables and data
-`mysql -u web user -p globe_bank < path/to/file.sql`
+```mysql
+
+mysql -u web user -p globe_bank < path/to/file.sql
+
+```
 ## Forget MySQL Password
 * Operating System: `CentOS 7`
 * MySQL
