@@ -5,7 +5,7 @@
 
 ### Build Forms with PHP
 
-### MySQL Basics
+### [MySQL Basics](https://github.com/kailiu-unsw/php-mysql/wiki/MySQL-Basics)
 
 ### [Use PHP to Access MySQL](https://github.com/kailiu-unsw/php-mysql/wiki/Use-PHP-to-Access-MySQL)
 
