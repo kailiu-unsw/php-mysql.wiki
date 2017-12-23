@@ -15,9 +15,6 @@
 
 ### Prevent SQL Injection
 
-***
-Code of example website
-
 ## PHP with MySQL 2
 
 ### Build Dynamic Content Navigation
