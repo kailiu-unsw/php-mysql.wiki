@@ -308,7 +308,44 @@ $errors = [];
 ``` php
     <?php echo display_errors($errors); ?>
 ```
+An problem with `edit.php`: When user edit and make an error, they couldn't modify the "Position".
+``` php
+if(is_post_request()) {
 
+  // Handle form values sent by new.php
+
+  $subject = [];
+  $subject['id'] = $id;
+  $subject['menu_name'] = $_POST['menu_name'] ?? '';
+  $subject['position'] = $_POST['position'] ?? '';
+  $subject['visible'] = $_POST['visible'] ?? '';
+
+  $result = update_subject($subject);
+  
+  if($result === true) {
+    redirect_to(url_for('/staff/subjects/show.php?id=' . $id));
+  } else {
+    $errors = $result;
+    //var_dump($errors);
+  }
+
+} else {
+
+  $subject = find_subject_by_id($id);
+
+  $subject_set = find_all_subjects();
+  $subject_count = mysqli_num_rows($subject_set);
+  mysqli_free_result($subject_set);
+}
+> Solution
+Move these code out of the bracket.
+```php 
+  $subject_set = find_all_subjects();
+  $subject_count = mysqli_num_rows($subject_set);
+  mysqli_free_result($subject_set);
+```
+
+```
 # Problems with validation logic
 
 # Challenge: Validations
