@@ -13,7 +13,7 @@
 
 ### [Validate Data with PHP](https://github.com/kailiu-unsw/php-mysql/wiki/Validate-Data-with-PHP)
 
-### Prevent SQL Injection
+### [Prevent SQL Injection](https://github.com/kailiu-unsw/php-mysql/wiki/Prevent-SQL-Injection)
 
 ## PHP with MySQL 2
 
