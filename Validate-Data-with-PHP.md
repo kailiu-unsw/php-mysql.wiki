@@ -373,6 +373,10 @@ Move these code out of the bracket.
 | 0 | == ""| "123" | == "   123"|
 | 0 | == "a"| "123" | == "+123"|
 | "" | == NULL| 100 | == "1e2" |
+### Type Juggling During Comparisons
+* String vs. null: converts null to ""
+* Boolean vs. other: converts other to boolean
+* Number vs. other: converts other to number
 
 # Challenge: Validations
 
