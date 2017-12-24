@@ -262,6 +262,21 @@ function validate_subject($subject) {
 > `if($result === true)` there is no space between `if` and `(`
 
 # Display validation errors
+* Repopulate form fields so user can fix them.
+* Can indicate errors as a list.
+* Can indicate errors field-by-field
+
+``` php
+$errors = [];
+$errors['menu_name'] = "Name can't be blank.";
+
+echo $errors;['menu_name'] ?? ''; // ?? is a new feature in PHP 7. If there is an error, show it.
+If not, then use an empty string.
+
+if(isset($errors['menu_name'])) {
+  echo "<span class=\"error\">*</span>";
+}
+```
 
 # Problems with validation logic
 
