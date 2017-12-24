@@ -249,6 +249,17 @@ function validate_subject($subject) {
 }
 
 ```
+### edit.php
+``` php
+  $result = update_subject($subject);
+  if($result === true) {
+    redirect_to(url_for('/staff/subjects/show.php?id=' . $id));
+  } else {
+    $errors = $result;
+    var_dump($errors);
+  }
+```
+> `if($result === true)` there is no space between `if` and `(`
 
 # Display validation errors
 
