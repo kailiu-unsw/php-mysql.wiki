@@ -378,6 +378,31 @@ Move these code out of the bracket.
 * Boolean vs. other: converts other to boolean
 * Number vs. other: converts other to number
 
+echo 0 == FALSE ? 'true' : 'false';
+// true
+echo 0 === FALSE ? 'TRUE' : 'false';
+// false
+``` php
+function has_string($value, $required_string) {
+  return strpos($value, $required_string) !== false;
+}
+
+strpos('abcde', 'a') // strpos return the position of a string inside another string
+// 0
+
+strpos('abcde', 'a') == false
+// true
+
+strpos('abcde', 'a') === false
+// false
+### Surprisingly Empty
+* ""
+*  0
+* "0"
+* null
+* false
+* array()
+```
 # Challenge: Validations
 
 # Solution: Validations
