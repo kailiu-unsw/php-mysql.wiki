@@ -282,6 +282,29 @@ var_dump($errors);
 ```
 is to display the error at the top of the webpage. This is not user-friendly, but we can use it as a debugging tool.
 
+Add a function `display_errors` to `function.php`
+``` php
+function display_errors($errors=array()) {
+  $output = '';
+  if(!empty($errors)) {
+    $output .= "<div class=\"errors\">";
+    $output .= "Please fix the following errors:";
+    $output .= "<ul>";
+    foreach($errors as $error) {
+      $output .= "<li>" . h($error) . "</li>";
+    }
+    $output .= "</ul>";
+    $output .= "</div>";
+  }
+  return $output;
+}
+```
+
+Add these code to `edit.php`
+``` php
+    <?php echo display_errors($errors); ?>
+```
+
 # Problems with validation logic
 
 # Challenge: Validations
