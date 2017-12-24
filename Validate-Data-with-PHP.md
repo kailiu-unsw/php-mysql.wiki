@@ -403,6 +403,15 @@ strpos('abcde', 'a') === false
 * false
 * array()
 ```
+### Be careful with basic operators
+<, <=, >, >=
+&&, ||
+
+* Be careful with regular expression.
+* Symbolic language is powerful, but easy to make mistake.
+* Easy to overlook rare cases.
+
+Tutorial: "Learning Regular Expressions"
 # Challenge: Validations
 
 # Solution: Validations
