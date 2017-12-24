@@ -302,6 +302,10 @@ function display_errors($errors=array()) {
 
 Add these code to `edit.php`
 ``` php
+$errors = [];
+```
+
+``` php
     <?php echo display_errors($errors); ?>
 ```
 
