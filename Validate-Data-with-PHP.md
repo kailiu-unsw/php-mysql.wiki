@@ -277,6 +277,10 @@ if(isset($errors['menu_name'])) {
   echo "<span class=\"error\">*</span>";
 }
 ```
+``` php
+var_dump($errors);
+```
+is to display the error at the top of the webpage. This is not user-friendly, but we can use it as a debugging tool.
 
 # Problems with validation logic
 
