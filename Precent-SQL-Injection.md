@@ -1,1 +1,0 @@
-# Understand SQL Injection
