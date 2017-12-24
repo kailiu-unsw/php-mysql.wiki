@@ -372,7 +372,7 @@ Move these code out of the bracket.
 | 0 | == "0" | "1" | == "01" |
 | 0 | == ""| "123" | == "   123"|
 | 0 | == "a"| "123" | == "+123"|
-| "" | == NULL| 100 | == "le2" |
+| "" | == NULL| 100 | == "1e2" |
 
 # Challenge: Validations
 
