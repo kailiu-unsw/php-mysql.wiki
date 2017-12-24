@@ -337,6 +337,8 @@ if(is_post_request()) {
   $subject_count = mysqli_num_rows($subject_set);
   mysqli_free_result($subject_set);
 }
+```
+
 > Solution
 Move these code out of the bracket.
 ```php 
@@ -345,7 +347,7 @@ Move these code out of the bracket.
   mysqli_free_result($subject_set);
 ```
 
-```
+
 # Problems with validation logic
 
 # Challenge: Validations
