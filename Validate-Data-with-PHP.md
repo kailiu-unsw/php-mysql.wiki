@@ -350,6 +350,17 @@ Move these code out of the bracket.
   mysqli_free_result($subject_set);
 ```
 
+```php 
+} else {
+
+  $subject = find_subject_by_id($id);
+
+}
+
+  $subject_set = find_all_subjects();
+  $subject_count = mysqli_num_rows($subject_set);
+  mysqli_free_result($subject_set);
+```
 
 # Problems with validation logic
 
