@@ -363,6 +363,16 @@ Move these code out of the bracket.
 ```
 
 # Problems with validation logic
+### Surprisingly True
+| Numbers| Meaning | Numbers  | Meaning }
+| ------------- |:-------------:| -----:| -----:|
+| 0 | == FALSE | "abc" | == TRUE |
+| 4 | == TURE| 100 | == 100.00 |
+| 0 | == NULL| 3 | == "3 dogs" |
+| 0 | == "0" | "1" | == "01" |
+| 0 | == ""| "123" | == "   123"|
+| 0 | == "a"| "123" | == "+123"|
+| "" | == NULL| 100 | == "le2" |
 
 # Challenge: Validations
 
