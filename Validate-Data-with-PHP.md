@@ -364,7 +364,7 @@ Move these code out of the bracket.
 
 # Problems with validation logic
 ### Surprisingly True
-| Numbers| Meaning | Numbers  | Meaning }
+| Numbers| Meaning | Numbers  | Meaning |
 | ------------- |:-------------:| -----:| -----:|
 | 0 | == FALSE | "abc" | == TRUE |
 | 4 | == TURE| 100 | == 100.00 |
