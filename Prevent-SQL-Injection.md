@@ -1,4 +1,4 @@
-# Understand SQL Injection
+## Understand SQL Injection
 
 ``` php
     $sql = "INSERT INTO subjects ";
@@ -43,3 +43,22 @@ $ id = " '; DROP TABLE payments; -- ";
 ```
 
 `SELECT * FROM subjects WHERE id = ''; DROP TABLE payments; --')"`
+
+## Sanitize Data for SQL
+* Convert characters with meaning in SQL syntax to data
+* Add a backslash before all single quotes `$subject['menu_name'] = "David\ 's Story";`
+1. `addslashes($string)`
+1. `mysqli_real_escape_string($db, $string)`
+Because `mysqli_real_escape_string` is too long, we can define a function.
+``` php
+function db_escape($connection, $string) {
+  return mysqli_real_escape_string($connection, $string);
+}
+```
+
+``` php
+$sql = "SELECT * subjects ";
+$sql .= "WHERE id='" . db_escape($db, $id) . "'";
+$id = "'; DROP TABLE payments; --";
+"SELECT * FROM subjects WHERE id = '\'; DROP TABLE payments; --')"
+```
