@@ -62,3 +62,41 @@ $sql .= "WHERE id='" . db_escape($db, $id) . "'";
 $id = "'; DROP TABLE payments; --";
 "SELECT * FROM subjects WHERE id = '\'; DROP TABLE payments; --')"
 ```
+
+## SQL and Single-Quoted Values
+* Required for strings, dates, and times.
+* Not required fro numbers and booleans.
+* Small performance penalty to convert to correct type
+* Large security benefit to quoting all values
+
+``` php
+$sql = "SELECT * subjects ";
+$sql .= "WHERE id=" . db_escape($db, $id);
+$id = "1; DROP TABLE payments";
+```
+``` php
+"SELECT * FROM subjects WHERE id=1; DROP TABLE payments"
+```
+### Delimit Data Values
+* Put single quotes around all values
+* Helps prevent SQL injection
+* Forces attackers to circumvent data delimiters
+
+``` php
+$sql = "SELECT * subjects";
+$sql .= "WHERE id=" . (int) $id;
+
+$id = "1; DROP TABLE payments";
+"SELECT * FROM subjects WHERE id=1"
+```
+### Prepared Statements
+``` mysql
+INSERT INTO subjects
+(menu_name, position, visible)
+VALUES
+(?, ?, ?)
+```
+* Prepare statement once and reuse it many times
+* Can be faster
+* Separate the query from the dynamic data
+* Prevent SQL injection
