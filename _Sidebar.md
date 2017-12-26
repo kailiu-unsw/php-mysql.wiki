@@ -19,7 +19,7 @@
 
 ### [Build Dynamic Content Navigation](https://github.com/kailiu-unsw/php-mysql/wiki/Build-Dynamic-Content-Navigation)
 
-### Use Context and Options
+### [Use Context and Options](https://github.com/kailiu-unsw/php-mysql/wiki/Use-Context-and-Options)
 
 ### Cookies and Sessions
 
