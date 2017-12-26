@@ -67,7 +67,7 @@ mysqli_close($db);
 </navigation>
 ```
 ## Add page content
-
+Add `public_navigation.php` to private-shared folder.
 ## Use navigation to select pages
 
 ## Highlight the current page
