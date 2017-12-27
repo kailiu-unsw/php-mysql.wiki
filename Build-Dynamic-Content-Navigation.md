@@ -73,5 +73,10 @@ Add `public_navigation.php` to private-shared folder.
 ## Highlight the current page
 
 ## Challenge: Collapsing navigation
+* Only list pages for the currently selected subject.
+* No JavaScript
+* Each subject name is a link
+* Clicking subject shows its pages; hides others
+* Show content for the first page under the subject
 
 ## Solution: Collapsing navigation
