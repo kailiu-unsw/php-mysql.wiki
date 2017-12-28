@@ -115,5 +115,25 @@ $allowed_tags =  '<div><img><h1><h2><p><br><strong><em><ul><li>';
 echo strip_tags($page['content'], $allowed_tags);
 ```
 ## Challenge: Preview content
-
+* Add preview link on /public/staff/pages/show.php
+* Include URL parameter "preview=true"
+* Opens /public/index.php in a new window
+* When previewing, does not check for page visibility
+* Will confirm user's login status later
 ## Solution: Preview content
+### show.php
+``` php
+    <div class="actions">
+      <a class="action" href="<?php echo url_for('/index.php?id=' . h(u($page['id'])) . '&preview=true'); ?>" target="_blank">Preview</a> //target="_blank" is to open another page
+    </div>
+```
+
+### index.php
+``` php
+$preview = false;
+if(isset($_GET['preview'])) {
+  // previewing should require admin to be logged in
+  $preview = $_GET['preview'] == 'true' ? true : false;
+}
+$visible = !$preview;
+```
