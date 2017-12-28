@@ -98,7 +98,22 @@ OR
 ## Protect page visibility
 
 ## Allow HTML in dynamic content
+* Symbolic language
+* Markdown, https://daringfireball.net/projects/markdown
+  (Search of Markdown and PHP)
+* HTMLPurifier, http://htmlpurifier.org
+* strip_tags($string, $allowable_tags='')
+* nl2br($string) //converts all new lines in the text into HTML br tags
+``` php
+echo strip_tags($page['content']); //It removes all the tags. Only plain text displayed, and don't have any formatting.
 
+echo nl2br(strip_tags($page['content'])); //Having new lines.
+```
+
+``` php
+$allowed_tags =  '<div><img><h1><h2><p><br><strong><em><ul><li>';
+echo strip_tags($page['content'], $allowed_tags);
+```
 ## Challenge: Preview content
 
 ## Solution: Preview content
