@@ -16,6 +16,8 @@ OR
 * find_all_subjects($visible=false)
 * find_all_subjects($options=[])
 ### query_functions.php
+
+## Use an option for conditional code
 ``` php
   function find_all_subjects($options=[]) {
     global $db;
@@ -89,7 +91,7 @@ OR
   <?php mysqli_free_result($nav_subjects); ?>
 </navigation>
 ```
-## Use an option for conditional code
+
 
 ## Insecure direct object reference
 
