@@ -15,6 +15,80 @@ OR
 * find_all_subjects() and skip not visible
 * find_all_subjects($visible=false)
 * find_all_subjects($options=[])
+### query_functions.php
+``` php
+  function find_all_subjects($options=[]) {
+    global $db;
+
+    $visible = $options['visible'] ?? false; //if not use false
+
+    $sql = "SELECT * FROM subjects ";
+    if($visible) {
+      $sql .= "WHERE visible = true ";
+    }
+    $sql .= "ORDER BY position ASC";
+    //echo $sql;
+    $result = mysqli_query($db, $sql);
+    confirm_result_set($result);
+    return $result;
+  }
+```
+``` php
+  function find_pages_by_subject_id($subject_id, $options=[]) {
+    global $db;
+
+    $visible = $options['visible'] ?? false;
+
+    $sql = "SELECT * FROM pages ";
+    $sql .= "WHERE subject_id='" . db_escape($db, $subject_id) . "' ";
+    if($visible) {
+      $sql .= "AND visible = true ";
+    }
+    $sql .= "ORDER BY position ASC";
+    $result = mysqli_query($db, $sql);
+    confirm_result_set($result);
+    return $result;
+  }
+```
+### public_navigation.php
+``` php
+<?php
+  // Default values to prevent errors
+  $page_id = $page_id ?? '';
+  $subject_id = $subject_id ?? '';
+?>
+
+<navigation>
+  <?php $nav_subjects = find_all_subjects(['visible' => true]); ?>
+  <ul class="subjects">
+    <?php while($nav_subject = mysqli_fetch_assoc($nav_subjects)) { ?>
+      <?php //if(!$nav_subject['visible']) { continue; } ?>
+      <li class="<?php if($nav_subject['id'] == $subject_id) { echo 'selected'; } ?>">
+        <a href="<?php echo url_for('index.php?subject_id=' . h(u($nav_subject['id']))); ?>">
+          <?php echo h($nav_subject['menu_name']); ?>
+        </a>
+
+        <?php if($nav_subject['id'] == $subject_id) { ?>
+          <?php $nav_pages = find_pages_by_subject_id($nav_subject['id'], ['visible' => true]); ?>
+          <ul class="pages">
+            <?php while($nav_page = mysqli_fetch_assoc($nav_pages)) { ?>
+              <?php //if(!$nav_page['visible']) { continue; } ?>
+              <li class="<?php if($nav_page['id'] == $page_id) { echo 'selected'; } ?>">
+                <a href="<?php echo url_for('index.php?id=' . h(u($nav_page['id']))); ?>">
+                  <?php echo h($nav_page['menu_name']); ?>
+                </a>
+              </li>
+            <?php } // while $nav_pages ?>
+          </ul>
+          <?php mysqli_free_result($nav_pages); ?>
+        <?php } // if($nav_subject['id'] == $subject_id) ?>
+
+      </li>
+    <?php } // while $nav_subjects ?>
+  </ul>
+  <?php mysqli_free_result($nav_subjects); ?>
+</navigation>
+```
 ## Use an option for conditional code
 
 ## Insecure direct object reference
