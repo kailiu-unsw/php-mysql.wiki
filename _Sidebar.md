@@ -23,7 +23,7 @@
 
 ### [Cookies and Sessions](https://github.com/kailiu-unsw/php-mysql/wiki/Cookies-and-Sessions)
 
-### Regulate Pages Access
+### [Regulate Pages Access](https://github.com/kailiu-unsw/php-mysql/wiki/Regulate-Page-Access)
 
 ### Nesting Related Resources
 
