@@ -8,7 +8,33 @@
 * Get hand stamp and enter concert / User is authenticated and given access
 * Show hand stamp, avoid line, and reenter / User requests additional password-protected pages
 * Wash away hand-stamp /User logs out
+### User Authentication
+* Admin creates a user in the database.
+* Password is encrypted before user is stored.
+* User logs in via a login form.
+* Application searches for the username in the database.
+* If the username is found, it encrypts the form password and compares it with the encrypted stored password.
+* If the password match, then it sets a value in the session to the user ID and redirects to a post-login page.
+* User requests additional password-protected pages.
+* Application checks the session data for the user ID.
+* If present, it returns the requested page.
+* If absent, it redirects to the login form.
+* User logs out.
+* User ID stored in session is removed.
 ## Create admins tables
+``` sql
+CREATE TABLE admins (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  first_name VARCHAR(255),
+  last_name VARCHAR(255),
+  email VARCHAR(255),
+  username VARCHAR(255),
+  hashed_password VARCHAR(255),
+  PRIMARY KEY (id)
+);
+
+ALTER TABLE admins ADD INDEX index_username (username);
+```
 ## Challenge: Build admin management
 ## Solution: Build admin management
 ## PHP password functions
