@@ -36,6 +36,27 @@ CREATE TABLE admins (
 ALTER TABLE admins ADD INDEX index_username (username);
 ```
 ## Challenge: Build admin management
+### Admin CRUD
+* /staff/admins/index.php
+* /staff/admins/show.php
+* /staff/admins/new.php
+* /staff/admins/edit.php
+* /staff/admins/delete.php
+### Admin Queries
+* find_all_admins()
+* insert_admin($admin)
+* insert_admin($admin)
+* update_admin($admin)
+* delete_admin($admin)
+
+
+* First name: 2-255 characters
+* Last name: 2-255 characters
+* Email: not blank, max. 255 chatacters, valid format
+* Username: 8-255 characters, unique
+* Password: 12+ characters
+* Password: 1 uppercase, 1 lowercase, 1 number, 1 symbol
+* Confirm password: not blank, matches password
 ## Solution: Build admin management
 ## PHP password functions
 ## Authenticate user access
