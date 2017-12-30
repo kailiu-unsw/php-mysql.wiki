@@ -59,6 +59,14 @@ ALTER TABLE admins ADD INDEX index_username (username);
 * Confirm password: not blank, matches password
 ## Solution: Build admin management
 ## PHP password functions
+### Encrypting Passwords
+* Never store passwords in plain text
+* Users reuse passwords
+* Use one-way encryption
+* Same inputs + same hashing algorithm = same output
+* Encrypts the actual password, and then stores it.
+* Encrypts the attempted password and then compares it to the stored password.
+
 ## Authenticate user access
 ## Require authorization
 ## Log out a user
