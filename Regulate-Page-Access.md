@@ -81,7 +81,7 @@ ALTER TABLE admins ADD INDEX index_username (username);
     return true;
   } 
 ?>
-
+```
 ### login.php
 ``` php
 if(is_post_request()) {
