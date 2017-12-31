@@ -25,7 +25,7 @@
 
 ### [Regulate Pages Access](https://github.com/kailiu-unsw/php-mysql/wiki/Regulate-Page-Access)
 
-### Nesting Related Resources
+### [Nesting Related Resources](https://github.com/kailiu-unsw/php-mysql/wiki/Nesting-Related-Resources)
 
 ## Others
 * PHP Data and Time Essential Training
