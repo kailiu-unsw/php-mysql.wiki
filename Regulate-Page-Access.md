@@ -118,7 +118,6 @@ if(is_post_request()) {
 
 }
 ```
-```
 ## Require authorization
 ## Log out a user
 ## Optional password updating
