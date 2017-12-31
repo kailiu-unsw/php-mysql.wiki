@@ -68,6 +68,20 @@ ALTER TABLE admins ADD INDEX index_username (username);
 * Encrypts the attempted password and then compares it to the stored password.
 
 ## Authenticate user access
+### auth_functions.php (/globe_bank/private)
+``` php
+<?php
+
+  // Performs all actions necessary to log in an admin
+  function log_in_admin($admin) {
+  // Renerating the ID protects the admin from session fixation.
+    session_regenerate_id();
+    $_SESSION['admin_id'] = $admin['id'];
+    $_SESSION['last_login'] = time();
+    return true;
+  } 
+?>
+```
 ## Require authorization
 ## Log out a user
 ## Optional password updating
