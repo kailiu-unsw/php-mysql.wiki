@@ -233,3 +233,7 @@ After
     }
 ```
 ## Authorised previewing
+### index.php
+``` php
+  $preview = $_GET['preview'] == 'true' && is_logged_in() ? true : false;
+```
