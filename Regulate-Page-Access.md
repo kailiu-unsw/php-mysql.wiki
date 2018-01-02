@@ -220,6 +220,7 @@ After
 Function `function update_admin($admin)` add
 ``` php
     $password_sent = !is_blank($admin['password']);
+    $errors = validate_admin($admin, ['password_required' => $password_sent]);
 ```
 Before
 ``` php
