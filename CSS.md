@@ -165,3 +165,98 @@ section p a {
   color: red;
 }
 ```
+### Grouping Multiple Selectors
+``` css
+h1, h2, h3 {
+  color: red;
+}
+```
+### Pseudo-Class Selectors
+* Pseudo-class selectors specify a state of the element.
+* Keywords are combined with another selector, using a colon.
+``` css
+a:hover {
+  color: black;
+}
+
+<a href="http://website.com">link</a>
+```
+## Class Selector
+Used for more specific styles that can also be applied to different elements, one or more times per page.
+``` css
+.highlighted {
+  color: red;
+}
+```
+``` php
+<p class="highlighted">This is red.</p>
+<h1 class="highlighted">This is red too.</h1>
+```
+### ID Selector
+ID values can only be used once per page; use them for unique or global styles that are not repeated.
+``` php
+#global - footer {
+  background: gray;
+}
+```
+``` php
+<footer id="global-footer">
+  <p>Just a paragraph.</p>
+</footer>
+```
+### Descendant Selectors
+* Used to apply styles to an element, based on its parent or ancestor element.
+``` css
+ul li {
+  color: blue;
+}
+```
+```
+<ul>
+  <li>This is blue.</li>
+  <li>This is blue.</li>
+</ul>
+<ol>
+  <li>This is blue.</li>
+  <li>This is blue.</li>
+</ol>
+```
+* Avoid going more than three levels deep!
+* May affect page load if there are more selectors to match
+* May be more specific than you need
+``` php
+<main>
+  <section>
+    <div>
+      <p>Paragraph.</p>
+      <p>Another paragraph.</p>
+    </div>
+  </section>
+</main>
+mian section div p {
+ color: blue;
+}
+```
+### Combining Selectors
+* Combine selectors to apply the same style to different elements, in one declaration block
+h1, h2, .class-name {
+  font-size: 12px;
+}
+* Each selector in the combination is independent of each other
+## CSS comments
+```
+p {
+/* set text color to magenta */
+  color: #cc0066;
+} 
+```
+* Leave notes for yourself and others
+* Organize code blocks
+* Comment out code to hide it temporarily
+## CSS Color
+keywords: use the actual name
+* color: black;
+hex code: number sign(#) followed by six characters (0-9, A-F)
+* color: #000000;
+RGB: red, green, and blue values on a scale between 0 and 255
+* color: rgb(0,0,0);
