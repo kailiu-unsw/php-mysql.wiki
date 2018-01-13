@@ -84,7 +84,8 @@ https://tympanus.net/codrops/
  https://developer.mozilla.org/en-US/
 
 ## Applying CSS to HTML Elements
-###Type Selector
+
+### Type Selector
 * Type selectors match the HTML by using the element name
 ``` css
 h1 {
@@ -129,3 +130,16 @@ ID Selector
 * Separate multiple classes with a space
 * Apply different styles to each class, separately.
 * Combine classes, with no space to select both.
+``` css
+<div class="style name"></div>
+
+.style {
+  color: blue;
+}
+.name {
+  font-size: 16px;
+}
+.style.name {
+  background: green;
+}
+```
