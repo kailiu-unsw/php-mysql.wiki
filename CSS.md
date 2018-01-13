@@ -143,3 +143,25 @@ ID Selector
   background: green;
 }
 ```
+
+## Pseudo-class selectors
+### Descendent Selectors
+Use multiple selectors, separated by a space, to match the descendant elements
+``` css
+<p> Paragraph with a <a href="#placeholder">link</a>.</p>
+p a {
+  /* will only select links inside of a paragraph */
+}
+```
+You can use more than two selectors.
+``` php
+<section>
+  <p>Paragraph with a <a href="#">link</a>.</p>
+  <a href="#placeholder">Just a link</a>
+</section>
+```
+``` css
+section p a {
+  color: red;
+}
+```
