@@ -50,6 +50,48 @@ h2 {
 * Fantasy (decorative fonts)
 * Monospace (monospace fonts)
 ## Web fonts and Google fonts
+### Web-Safe Fonts
+* Commonly preinstalled on devices and computers
+* Limited options
+* Have no control over what users have installed
+### Web Fonts
+* Not required to be installed on devices and computers
+* Two methods for usage (internal or external source)
+### Internal Font Source
+* Downloaded font files
+* Included in your project files like other files (CSS files, images, HTML files, etc.)
+* Declare and link to font files using @font-face
+### @font-face
+Used to set the font name and link to the font files
+``` css
+@ font-face {
+  font-family:'Museo Sans';
+  src: url(museo-sans.ttf);
+}
+```
+``` css
+body {
+  font-family: 'Museo Sans', Arial, sans-serif;
+}
+```
+### Navigating File Directories
+index.html -> style.css
+
+`<link rel="stylesheet" href="css/styles.css">`
+
+index.html -> profile.png
+
+`<img src="images/profile.png">`
+
+### Navigating File Directories
+``` css
+@ font-face {
+  font-family: 'Museo Sans';
+  src: url(../fonts/museo-sans.ttf)
+}
+```
+### @font-face
+Different browsers support different file formats. The WOFF and WOFF2 formats are supported by modern browsers.
 
 ## The font-size property
 
