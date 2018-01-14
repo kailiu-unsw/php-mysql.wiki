@@ -92,6 +92,18 @@ index.html -> profile.png
 ```
 ### @font-face
 Different browsers support different file formats. The WOFF and WOFF2 formats are supported by modern browsers.
+``` css 
+@font-face {
+  font-family: 'MuseoSans';
+  src: url('../fonts/museo-sans.woff2') format('woff'),
+       url('../fonts/museo-sans.woff') format('woff');
+}
+```
+You should list multiple file formats, separated by a comma.
+### External Font Source
+* Third-party online services (Typekit, Google Fonts, etc.)
+* No need to download any files
+* Link directly to CSS and font files hosted online
 
 ## The font-size property
 
