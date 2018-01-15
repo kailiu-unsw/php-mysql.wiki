@@ -119,12 +119,22 @@ You should list multiple file formats, separated by a comma.
 * Relative unit
 * 1 em = inherited font-size
 * If no font-size is declared, 1em
-### Font Size: rem
+### Font Size: rem (IE 8 Does not support)
 * Newer unit, which is similar to "em"
 * If no font-size is declared, 1rem = 1em = default = 16px
-* Relative unit but only to the root element (HTML)
+* Relative unit but only to the **root element** (HTML)
 * Gives you the same flexibility as "em" with a more straightforward approach 
-
+``` css
+html {
+  font-size: 30px; // It is always relative to HTML
+}
+div {
+  font-size: 20px;
+}
+p {
+  font-size: 1rem;
+}
+```
 ## Practicing with web fonts and font-size
 
 ## The font-style and font-weight properties
