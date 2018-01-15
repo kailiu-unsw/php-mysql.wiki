@@ -106,6 +106,24 @@ You should list multiple file formats, separated by a comma.
 * Link directly to CSS and font files hosted online
 
 ## The font-size property
+* There are different units for specifying the font size.
+* Relative values are calculated based on the nearest ancestor element.
+* Absolute values are not affected by ancestor elements.
+### Font Size: px
+* Measure screens in pixels
+* Absolute value; great for accuracy
+* Use whole numbers and avoid decimals
+* Browser default = 16px
+### Font Size: em
+* Named after the letter "m"
+* Relative unit
+* 1 em = inherited font-size
+* If no font-size is declared, 1em
+### Font Size: rem
+* Newer unit, which is similar to "em"
+* If no font-size is declared, 1rem = 1em = default = 16px
+* Relative unit but only to the root element (HTML)
+* Gives you the same flexibility as "em" with a more straightforward approach 
 
 ## Practicing with web fonts and font-size
 
