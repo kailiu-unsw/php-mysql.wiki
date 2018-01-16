@@ -224,6 +224,24 @@ Use the overflow: auto or overflow: hidden.
 }
 ```
 https://jsfiddle.net/christinatruong/bo0njjsL/
+### Self-Clearing Floats: "Clearfix" Hack
+CSS snippet added to the parent of floated elements
+``` css
+.clearfix: after {
+  content: "";
+  display: table;
+  clear: both;
+}
+```
+``` html
+<div class="parent clearfix">
+  <p>floated element</p>
+  <p>floated element</p>
+</div>
+```
+https://css-tricks.com/snippets/css/clear-fix
+
+https://caniuse.com (Checking browser support for new CSS proeprties)
 
 ## Practicing with floats
 
