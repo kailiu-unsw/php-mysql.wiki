@@ -138,5 +138,61 @@ p {
 ## Practicing with web fonts and font-size
 
 ## The font-style and font-weight properties
+### font-weight
+* Font-weight is the thickness or boldness of typefaces.
+* Number values are 100, 200, 300, 400, 500, 600, 700, 800 and 900.
+* Number values will map to the nearest typeface.
+```css
+h1 {
+  font-weight: 400;
+}
+```
+font-weight: Keywords
 
+`normal = 400; bold=700 `
+
+lighter and bolder - relative to the inherited font-weight
+### font-style
+* Used to add or remove an italic style
+* Three values: italic, oblique, and normal
+``` css
+p {
+  font-style: italic;
+}
+em {
+  font-style: normal;
+}
+```
 ## The color, line-hight, and text properties.
+The color property changes the text color and uses a variety of values.
+``` css
+h1 {
+  color: black; /* keyword */
+  color: #000000; /* hex code */
+  color: rgb(0,0,0); /* rgb */was 
+}
+```
+### line-height
+* The line-height property sets the height of the space between two lines of text
+* It is closely related to font-size
+* It can use different value types: px, %, ems, rems, or unites.
+### text-decoration
+The text-decoration property can be used to remove or add an underline above, below, or through the text.
+### text-transform
+The **text-transform** property specifies the letter casing.
+Text-Transform: Capitalize;
+Text-Transform: UPPERCASE;
+text-transform: lowercase;
+text-transform: none;
+### text-align
+* The text-align property can be used to centre align text.
+* You can add it to the HTML element itself or the parent element.
+* This style is inherited by descendant elements.
+``` css
+h1, h2 {
+  text-align: center;
+}
+header {
+  text-align: center;
+}
+```
