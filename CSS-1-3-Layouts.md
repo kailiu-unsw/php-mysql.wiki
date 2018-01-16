@@ -164,17 +164,26 @@ Create a container for just the content
   margin: 0 auto;
 }
 ```
-<section class="work">
-  <div class="content-wrap">
-  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Iusto molestias excepturi provident. Cum iure quidem, unde laboriosam, aut nisi officia quasi atque itaque quos ducimus necessitatibus labore voluptatum dignissimos harum.</p>
-  </div>
-</section>
+
 ## Practicing layouts
 
 ## Practicing with padding and spacing
 
 ## Floats
-
+### Default Document Page Flow
+``` css
+<div class="parent">
+  <p>Block element 1.</p>
+  <p>Block element 2. Inline element <span>here</span>.</p>
+  <p>Block element 3.</p>
+</div>
+```
+The above HTML example render as:
+``` html
+Block element 1.
+Block element 2. Inline element here.
+Block element 3.
+```
 ## Practicing with floats
 
 ## The box model flx
