@@ -170,6 +170,7 @@ Create a container for just the content
 ## Practicing with padding and spacing
 
 ## Floats
+Floats must be cleared to return to the natural page flow.
 ### Default Document Page Flow
 ``` css
 <div class="parent">
@@ -184,6 +185,46 @@ Block element 1.
 Block element 2. Inline element here.
 Block element 3.
 ```
+Floats must be cleared to return to the natural page flow.
+https://jsfiddle.net/christinatruong/a4qdvev5/
+``` css
+<img src="http://unsplash.it/100" alt="floated image">
+
+img {
+  float: left;
+}
+h1 {
+  clear: both; /* clears any left or right float */
+}
+```
+
+https://jsfiddle.net/christinatruong/a4qdvev5/
+
+*Parent elements do not recognise the height of floated elements and will only wrap around conflated child elements.
+* If all the elements with in the parent are floated, the height of the parent container will collapse.
+* Any elements following the collapsed container will not recognise the floated elements either.
+* When there are no elements to apply a clear to , the parent element will need to self-clear.
+### Self-Clearing Floats: Overflow
+Use the overflow: auto or overflow: hidden.
+``` 
+<div class="parent">
+  <div class="floated"> floated element </div>
+  <div class="floated"> floated element </div>
+</div>
+```
+``` css
+.floated {
+  float: left;
+}
+
+.parent {
+  overflow: hidden;
+  /* OR */
+  overflow: auto;
+}
+```
+https://jsfiddle.net/christinatruong/bo0njjsL/
+
 ## Practicing with floats
 
 ## The box model flx
