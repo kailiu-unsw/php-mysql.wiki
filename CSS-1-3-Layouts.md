@@ -244,6 +244,8 @@ https://css-tricks.com/snippets/css/clear-fix
 https://caniuse.com (Checking browser support for new CSS proeprties)
 
 ## Practicing with floats
+Free online photo editor
+http://pixlr.com/editor
 
 ## The box model flx
 
