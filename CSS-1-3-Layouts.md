@@ -248,7 +248,28 @@ Free online photo editor
 http://pixlr.com/editor
 
 ## The box model flx
+### Floating Images and Text
+* If the text is longer than the image, the text will flow underneath.
+* You need to create a container to group the text content to keep it form flowing underneath.
+### The Box Model
+* The width, height, padding, and border all contribute to the total size of an element.
+* Margin adds space around the element but does not affect the size.
+### box-sizing: content-box
+### The Box Model Fix
+Add this code snippet to your projects
+``` css
+/* border box fix */
+html {
+  box-sizing: border-box;
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+}
 
+```
+https://jsfiddle.net/christinatruong/b7nor74f/
+
+https://www.paulirish.com/2012/box-sizing-border-box-ftw/
 ## Practicing with columns
 
 ## Conclusion
